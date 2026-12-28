@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>itszack</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+#top{--fs-xs:clamp(11px, calc(11px + (100vw - 390px) * 0.00095), 12px);--fs-sm:clamp(13px, calc(13px + (100vw - 390px) * 0.00095), 14px);--fs-base:clamp(14px, calc(14px + (100vw - 390px) * 0.00095), 15px);--fs-md:clamp(15px, calc(15px + (100vw - 390px) * 0.00190), 17px);--fs-lead:clamp(17px, calc(17px + (100vw - 390px) * 0.00286), 20px);--fs-h3:clamp(19px, calc(19px + (100vw - 390px) * 0.00476), 24px);--fs-h2:clamp(26px, calc(26px + (100vw - 390px) * 0.00762), 34px);--fs-display:clamp(28px, calc(28px + (100vw - 390px) * 0.01333), 42px);--fs-h1:clamp(34px, calc(34px + (100vw - 390px) * 0.01714), 52px);--fs-stat:clamp(30px, calc(30px + (100vw - 390px) * 0.00952), 40px)}
+
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+.nav{position:sticky;top:0;z-index:10;padding:0 max(var(--gx), calc(50% - 648px))}
+.navin{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding:16px 0 14px}
+
+
+
+
+
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline: view()){
+.pimg{animation:sx-rise linear both;animation-timeline:view();animation-range:entry 5% cover 40%}
+@keyframes sx-wipe{from{clip-path:inset(0 100% 0 0 round 4px)}to{clip-path:inset(0 0 0 0 round 4px)}}
+.prow .ptext{animation:sx-rise linear both;animation-timeline:view();animation-range:entry 25% cover 45%}
+@keyframes sx-rise{from{opacity:0;transform:translateY(28px)}}
+.prow .ftext{animation:sx-fade linear both;animation-timeline:view();animation-range:entry 45% cover 50%}
+@keyframes sx-fade{from{opacity:0}}
+}}
+
+
+.sep{width:1px;height:14px;flex:none}
+.contact{font-size:var(--fs-sm);text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+.contact:hover,.contact:focus-visible{text-decoration-thickness:2px}
+.links{display:flex;align-items:center;gap:22px;margin-left:auto;font-size:var(--fs-sm);white-space:nowrap}
+.links .n{margin-right:6px;font-size:var(--fs-xs);letter-spacing:.04em}
+.links a,.links button{padding:6px 0;border:none;background:none;font:inherit;color:inherit;cursor:pointer;text-decoration:none}
+.links a:hover,.links button:hover,.links a:focus-visible,.links button:focus-visible{text-decoration:underline;text-underline-offset:4px}
+.hw{display:inline-block;margin-right:.24em;animation:hw .8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes hw{from{opacity:0;transform:translateY(.45em);filter:blur(6px)}}
+@media (prefers-reduced-motion:reduce){.hw{animation:none}}
+.modal{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-end;justify-content:center;animation:sx-mfade .55s cubic-bezier(.4,0,.2,1) both}
+@keyframes sx-mfade{from{opacity:0}}
+.mback{position:absolute;inset:0;padding:0;border:none;background:rgba(17,17,17,.4);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);cursor:pointer}
+.msheet{position:relative;width:min(1184px, 100%);height:calc(100% - 28px);overflow-y:auto;overscroll-behavior:contain;border-radius:12px 12px 0 0;box-shadow:0 -24px 60px rgba(0,0,0,.2);animation:sx-msheet .85s cubic-bezier(.22,1,.36,1) .06s both;transform-origin:50% 100%}
+@keyframes sx-msheet{from{opacity:0;transform:translateY(44px) scale(.985)}}
+.mbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 24px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.mtitle{display:flex;align-items:center;gap:12px;font-size:var(--fs-sm);letter-spacing:.02em;min-width:0}
+.mdisc{position:relative;flex:none;width:28px;height:28px;border-radius:50%;overflow:hidden;-webkit-mask:radial-gradient(circle,transparent 0 16%,#000 18%);mask:radial-gradient(circle,transparent 0 16%,#000 18%);animation:sx-spin 5s linear infinite}
+.mdisc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@keyframes sx-spin{to{transform:rotate(360deg)}}
+.mclose{min-height:44px;padding:0 4px;border:none;background:none;font:inherit;font-size:var(--fs-sm);color:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.modal,.msheet,.mdisc{animation:none}}
+.cd{view-timeline-name:--cd}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline: view()){
+.cd .case{animation:cd-case linear both;animation-timeline:--cd;animation-range:entry 60% cover 48%}
+@keyframes cd-case{from{transform:none}to{transform:translateX(72%) scale(.72)}}
+.cd .lid{animation:cd-lid linear both;animation-timeline:--cd;animation-range:entry 60% cover 48%}
+@keyframes cd-lid{from{transform:none}to{transform:rotateY(-180deg)}}
+.cd .disc{animation:cd-disc linear both;animation-timeline:--cd;animation-range:cover 35% cover 62%}
+@keyframes cd-disc{from{transform:none}to{transform:rotate(220deg)}}
+}}
+.seq{display:none}
+@media (min-width:900px) and (min-height:600px) and (prefers-reduced-motion:no-preference){@supports (animation-timeline: view()){
+.seq{display:block;position:relative;margin-top:clamp(64px, 8vw, 120px);height:calc(min(100vh - 56px, 800px) + 3000px);view-timeline-name:--seq;--D:clamp(64px, calc((100vh - 228px) / 5), 104px);--g:16px;--pad:20px;--step:calc(var(--D) + var(--g));--B:min(420px, 27vw, calc(100vh - 320px))}
+.rows{display:none}
+.stage{position:sticky;top:56px;height:min(calc(100vh - 56px), 800px);max-width:1320px;margin:0 auto;padding:0 12px;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(40px,5vw,80px);align-items:center}
+.sleft{display:flex;align-items:center;gap:clamp(32px,4vw,64px)}
+.player{--sw:calc(var(--D) * .28);--dl:calc(var(--sw) + var(--D) * .15);--gw:calc(var(--D) * .4);position:relative;flex:none;margin-left:var(--gw);width:calc(var(--dl) + var(--D) * 1.22);height:calc(var(--D) * 5 + var(--g) * 4 + var(--pad) * 2 + 28px);border-radius:4px;background:linear-gradient(180deg,#B9BDC1,#A2A7AC 55%,#ADB1B5);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 22px 44px rgba(0,0,0,.18)}.player::after{content:"";position:absolute;inset:0;z-index:4;border-radius:inherit;pointer-events:none;background:linear-gradient(112deg,rgba(255,255,255,0) 0 30%,rgba(255,255,255,.2) 37%,rgba(255,255,255,.05) 47%,rgba(255,255,255,0) 54%),linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0) 14%),rgba(80,84,90,.1)}.pgrille{position:absolute;right:100%;top:var(--pad);bottom:calc(var(--pad) + 28px);width:var(--gw);border-radius:3px 0 0 3px;background:linear-gradient(90deg,rgba(0,0,0,.4),rgba(0,0,0,0) 30%,rgba(255,255,255,.08) 60%,rgba(0,0,0,.35)),repeating-linear-gradient(90deg,#1F2138 0 1.5px,#4A4E7E 1.5px 2.6px,#2B2E4E 2.6px 4px);box-shadow:-6px 14px 26px rgba(0,0,0,.16)}.pgrille::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:#0E0F1A}.pslot{position:absolute;left:calc(var(--dl) - 5px);width:calc(var(--D) + 10px);height:calc(var(--D) + 10px);border-radius:50%;background:#151517;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}.pneck{position:absolute;left:calc(var(--dl) + var(--D) * .2);width:calc(var(--D) * .6);top:calc(var(--pad) + var(--D) * .5);height:calc(var(--step) * 4);background:#151517}.plobe{position:absolute;left:calc(var(--dl) + var(--D) * .32);width:calc(var(--D) * .36);height:calc(var(--D) * .36);border-radius:50%;background:#151517}.plobe.t{top:calc(var(--pad) - 5px - var(--D) * .1)}.plobe.b{top:calc(var(--pad) + var(--step) * 4 + var(--D) + 5px - var(--D) * .26)}.pedge{position:absolute;right:-1px;top:-1px;bottom:-1px;z-index:5;width:7px;border-radius:0 4px 4px 0;background:linear-gradient(90deg,#8E9094,#ECEDEE 45%,#B9BBBE 70%,#8A8C90)}.pedge::before,.pedge::after{content:"";position:absolute;right:calc(100% + 6px);width:5px;height:5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#F4F4F4,#7E8083)}.pedge::before{top:11px}.pedge::after{bottom:11px}
+.prail{position:absolute;left:0;top:var(--pad);bottom:calc(var(--pad) + 28px);z-index:1;width:var(--sw);background:linear-gradient(90deg,#0C0C0E,#1E1E22 55%,#131316);box-shadow:inset -1px 0 0 rgba(255,255,255,.06)}
+.reader{position:absolute;left:0;right:0;top:calc(var(--pad) - 6px);height:calc(var(--D) + 12px);z-index:3;pointer-events:none;animation:pl-read linear both;animation-timeline:--seq;animation-range:contain 0% contain 100%}.cplate{position:absolute;left:calc(var(--sw) - 3px);width:calc(var(--dl) - var(--sw) + var(--D) * .5 + 3px);top:50%;height:calc(var(--D) * .76);transform:translateY(-50%);border-radius:2px 0 0 2px;background:repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 1px,rgba(0,0,0,.035) 1px 2px),linear-gradient(180deg,#D3D5D7,#B3B6B9 50%,#9DA0A4);box-shadow:0 3px 8px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.7)}.cplate::before{content:"";position:absolute;left:14%;bottom:20%;width:22%;height:12%;border-radius:1px;background:#2A2B2E}.carc{position:absolute;left:calc(var(--dl) - 4px);top:50%;width:calc(var(--D) + 8px);height:calc(var(--D) + 8px);transform:translateY(-50%) rotate(-8deg);box-sizing:border-box;border-radius:50%;border:calc(var(--D) * .055) solid transparent;border-right-color:#232326}.chub{position:absolute;left:calc(var(--dl) + var(--D) * .22);top:calc(50% - var(--D) * .28);width:calc(var(--D) * .56);height:calc(var(--D) * .56);border-radius:50%;background:radial-gradient(circle,#7F8286 0 5%,rgba(0,0,0,0) 5.5%),repeating-conic-gradient(from 22deg,rgba(255,255,255,.95) 0 1.4deg,rgba(255,255,255,0) 1.4deg 60deg),repeating-radial-gradient(circle,rgba(255,255,255,.07) 0 1px,rgba(0,0,0,.05) 1px 2px),conic-gradient(from 200deg,#9A9DA1,#E4E5E7 60deg,#A3A6AA 140deg,#C9CBCE 220deg,#8D9094 300deg,#9A9DA1);box-shadow:0 0 0 1px rgba(0,0,0,.3),inset 0 0 0 2px rgba(255,255,255,.35),0 4px 10px rgba(0,0,0,.35)}
+.led{position:absolute;left:calc(var(--sw) * .5 - 2.5px);top:calc(50% + var(--D) * .38 + 4px);width:5px;height:5px;border-radius:50%;background:#FF3B2F;box-shadow:0 0 6px 1px rgba(255,59,47,.85)}
+@keyframes pl-read{0%,12%{transform:none}20%,32%{transform:translateY(var(--step))}40%,52%{transform:translateY(calc(var(--step) * 2))}60%,72%{transform:translateY(calc(var(--step) * 3))}80%,100%{transform:translateY(calc(var(--step) * 4))}}
+.pdisc{position:absolute;z-index:2;left:var(--dl);width:var(--D);height:var(--D);padding:0;border:none;border-radius:50%;overflow:hidden;cursor:pointer;background:#CFCFCB;opacity:.8;-webkit-mask:radial-gradient(circle,transparent 0 9%,#000 9.6%);mask:radial-gradient(circle,transparent 0 9%,#000 9.6%);animation:pl-disc linear both;animation-timeline:--seq}
+.pdisc.first{animation-name:pl-disc-first}.pdisc.last{animation-name:pl-disc-last}
+.pdisc[data-k="0"]{opacity:1}
+.pdisc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pdisc .phub{position:absolute;inset:34%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,0) 0 26%,rgba(238,238,236,.95) 27% 64%,rgba(190,190,186,.9) 65% 100%)}
+.pdisc:focus-visible{outline:2px solid #111;outline-offset:6px}
+@keyframes pl-disc{0%{opacity:.8;transform:none;--on:0}0.5%{--on:0}8%{--on:1}16%{opacity:1}70%{--on:1}71%{--on:0}84%{opacity:1}100%{opacity:.8;transform:rotate(360deg);--on:0}}
+@keyframes pl-disc-first{0%{opacity:1;transform:none;--on:1}70%{--on:1}71%{--on:0}84%{opacity:1}100%{opacity:.8;transform:rotate(360deg);--on:0}}
+@keyframes pl-disc-last{0%{opacity:.8;transform:none;--on:0}0.5%{--on:0}8%{--on:1}16%{opacity:1}100%{opacity:1;transform:rotate(360deg);--on:1}}
+.plabel{position:absolute;z-index:5;left:var(--dl);width:var(--D);bottom:12px;text-align:center;font-size:var(--fs-xs);letter-spacing:.12em;text-transform:uppercase}
+.nowplay{position:relative;flex:1;min-width:0;height:calc(var(--B) + 40px)}
+.bigd{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;gap:16px;visibility:hidden;animation:sq-item linear both;animation-timeline:--seq}
+.bigd.first{animation-name:sq-item-first}.bigd.last{animation-name:sq-item-last}
+.bigd[data-k="0"]{visibility:visible}
+.bdisc{position:relative;width:var(--B);height:var(--B);padding:0;border:none;border-radius:50%;overflow:hidden;cursor:pointer;box-shadow:0 14px 40px rgba(0,0,0,.2);-webkit-mask:radial-gradient(circle,transparent 0 7%,#000 7.4%);mask:radial-gradient(circle,transparent 0 7%,#000 7.4%);animation:pl-spin linear both;animation-timeline:--seq}
+.bdisc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bdisc .sheen{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 200deg,rgba(255,255,255,0) 0deg,rgba(255,255,255,.4) 35deg,rgba(170,215,255,.28) 65deg,rgba(255,255,255,0) 100deg,rgba(255,255,255,0) 190deg,rgba(255,225,170,.3) 240deg,rgba(255,255,255,0) 285deg)}
+.bdisc .hub{position:absolute;inset:33%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,0) 0 24%,rgba(238,238,236,.96) 25% 62%,rgba(190,190,186,.95) 63% 66%,rgba(250,250,248,.55) 67% 100%)}
+@keyframes pl-spin{to{transform:rotate(360deg)}}
+.bcap{font-size:var(--fs-xs);letter-spacing:.06em}
+.stext{position:relative;height:420px}
+.stx{position:absolute;inset:0;display:flex;align-items:center;visibility:hidden;animation:sq-item linear both;animation-timeline:--seq}
+.stx.first{animation-name:sq-item-first}.stx.last{animation-name:sq-item-last}
+.stx[data-k="0"]{visibility:visible}
+.stx .ptext{width:100%}
+.stl{display:flex;flex-direction:column;gap:8px;margin:20px 0 18px;padding:16px 0 0;list-style:none;font-size:var(--fs-sm);line-height:1.45}
+.stl li{display:grid;grid-template-columns:30px 1fr;gap:6px}
+@keyframes sq-item{0%{opacity:0;visibility:hidden;transform:translateY(40px)}14%,86%{opacity:1;visibility:visible;transform:none}100%{opacity:0;visibility:hidden;transform:translateY(-40px)}}
+@keyframes sq-item-first{0%,86%{opacity:1;visibility:visible;transform:none}100%{opacity:0;visibility:hidden;transform:translateY(-40px)}}
+@keyframes sq-item-last{0%{opacity:0;visibility:hidden;transform:translateY(40px)}14%,100%{opacity:1;visibility:visible;transform:none}}
+}}
+.shelf{display:flex;align-items:flex-end;gap:10px;padding-top:64px}
+.sp{position:relative;flex:none;background:#D9D9D5;width:clamp(48px,5vw,72px);height:clamp(240px,26vw,360px);padding:0;border:none;border-radius:3px 3px 0 0;overflow:hidden;cursor:pointer;box-shadow:0 -1px 0 rgba(255,255,255,.4) inset,0 8px 20px rgba(0,0,0,.12);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.sp:hover,.sp:focus-visible{transform:translateY(-14px)}
+.sp:focus-visible{outline:2px solid #111;outline-offset:3px}
+.sp[data-pulled="true"]{transform:translateY(-60px)}
+.sp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(4px) saturate(.9);transform:scale(1.25)}
+.sp .sv{position:absolute;inset:0}
+.sp::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,0) 30%,rgba(255,255,255,0) 72%,rgba(0,0,0,.14) 100%);pointer-events:none}
+.sp .st{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:14px 0 12px}
+.sp .sn{font-size:var(--fs-xs);letter-spacing:.06em}
+.sp .sname{writing-mode:vertical-rl;font-family:'Inter Tight',system-ui,sans-serif;font-size:var(--fs-md);letter-spacing:-0.01em;white-space:nowrap}
+.sp .srib{width:40%;height:18px;background:repeating-linear-gradient(180deg,currentColor 0 1px,transparent 1px 4px);opacity:.45}
+@media (prefers-reduced-motion:reduce){.sp{transition:none}}
+.cdcol{display:flex;flex-direction:column;align-items:flex-start}
+.cd{width:100%}
+.case{position:relative;width:min(68%, 440px);aspect-ratio:1;perspective:2200px;transform-origin:0 50%;transition:transform .9s cubic-bezier(.65,0,.25,1)}
+.cd[data-open="true"] .case{transform:translateX(72%) scale(.72)}
+.tray{position:absolute;inset:0;border-radius:3px;background:linear-gradient(135deg,#E9E9E6,#D6D6D2);box-shadow:0 12px 32px rgba(0,0,0,.14),inset 0 0 0 1px rgba(255,255,255,.6);overflow:hidden}
+.tray-hub{position:absolute;left:50%;top:50%;width:24%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:repeating-radial-gradient(circle,#C9C9C5 0 2px,#E4E4E0 2px 5px)}
+.disc{position:absolute;inset:5%;border-radius:50%;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.22);-webkit-mask:radial-gradient(circle,transparent 0 7%,#000 7.4%);mask:radial-gradient(circle,transparent 0 7%,#000 7.4%);transition:transform 1.4s cubic-bezier(.2,.7,.2,1) .35s}
+.disc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.disc .sheen{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 200deg,rgba(255,255,255,0) 0deg,rgba(255,255,255,.4) 35deg,rgba(170,215,255,.28) 65deg,rgba(255,255,255,0) 100deg,rgba(255,255,255,0) 190deg,rgba(255,225,170,.3) 240deg,rgba(255,255,255,0) 285deg)}
+.disc .hub{position:absolute;inset:33%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,0) 0 24%,rgba(238,238,236,.96) 25% 62%,rgba(190,190,186,.95) 63% 66%,rgba(250,250,248,.55) 67% 100%)}
+.cd[data-open="true"] .disc{transform:rotate(220deg)}
+.lid{position:absolute;inset:0;z-index:2;display:block;padding:0;border:none;background:none;cursor:pointer;transform-origin:0 50%;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.65,0,.25,1)}
+.cd[data-open="true"] .lid{transform:rotateY(-180deg)}
+.lid:focus-visible{outline:2px solid #111;outline-offset:4px}
+.face{position:absolute;inset:0;display:block;border-radius:3px;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden;text-align:left}
+.face.front{box-shadow:0 12px 32px rgba(0,0,0,.16),inset 0 0 0 1px rgba(255,255,255,.45)}
+.cvimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(5px) saturate(.9);transform:scale(1.08)}
+.ctext{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:28px 28px 26px 40px}
+.cno{font-size:var(--fs-xs);letter-spacing:.06em}
+.ctitle{font-family:'Inter Tight',system-ui,sans-serif;font-size:clamp(19px,1.7vw,24px);line-height:1.2;letter-spacing:-0.02em}
+.cname{font-size:var(--fs-xs);letter-spacing:.04em}
+.spine{position:absolute;left:0;top:0;bottom:0;width:16px;background:repeating-linear-gradient(180deg,rgba(0,0,0,.22) 0 2px,rgba(0,0,0,.12) 2px 6px);box-shadow:inset -1px 0 0 rgba(255,255,255,.35)}
+.gloss{position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,.32) 0%,rgba(255,255,255,0) 34%,rgba(255,255,255,0) 70%,rgba(255,255,255,.12) 100%)}
+.face.back{transform:rotateY(180deg);display:flex;flex-direction:column;gap:22px;padding:34px 34px 30px;background:#F5F4F0;color:#111111;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.ln-h{font-family:'Inter Tight',system-ui,sans-serif;font-size:24px;line-height:1.15;letter-spacing:-0.02em}
+.ln{display:flex;flex-direction:column;gap:14px;margin:0;padding:0;list-style:none;font-size:var(--fs-base);line-height:1.4}
+.ln li{display:grid;grid-template-columns:34px 1fr;gap:8px}
+.tn{color:#6E6E6E}
+.ln-f{margin-top:auto;font-size:var(--fs-sm);letter-spacing:.04em;color:#6E6E6E}
+.cdhint{margin:18px 0 0;font-size:var(--fs-xs);letter-spacing:.04em}
+@media (prefers-reduced-motion:reduce){.case,.lid,.disc{transition:none}}
+.foot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 32px}
+.foot h3{margin:0 0 16px;font-size:var(--fs-xs);font-weight:400;letter-spacing:.04em}
+.foot p,.foot a{display:block;margin:0 0 8px;font-size:var(--fs-sm);line-height:1.5}
+.foot a:hover,.foot a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+.pill{display:inline-flex;align-items:center;height:36px;padding:0 14px;border:none;border-radius:6px;font-size:var(--fs-sm);line-height:1;cursor:pointer;white-space:nowrap}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:var(--fs-xs);letter-spacing:.02em}
+.prow{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(40px,5vw,80px);align-items:center;max-width:1320px;margin:184px auto 0;padding:0 12px;box-sizing:border-box}
+.pimg .panel{width:100%;aspect-ratio:3 / 2}
+.ptext{max-width:none}
+.ptext .idx{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:var(--fs-xs);letter-spacing:.04em}
+.ptext h2{margin:16px 0 0;font-family:'Inter Tight',system-ui,sans-serif;font-size:var(--fs-h2);font-weight:400;line-height:1.1;letter-spacing:-0.02em}
+.ptext p{margin:12px 0 0;font-size:var(--fs-base);line-height:1.6}
+.ptext ul{list-style:none;margin:28px 0 0;padding:0;font-size:var(--fs-base)}
+.ptext li{padding:11px 0}
+.ptext .go{margin-top:24px;padding:6px 0;border:none;background:none;font-size:var(--fs-base);cursor:pointer;text-decoration:underline;text-underline-offset:5px}
+.panel{position:relative;display:block;aspect-ratio:3 / 2;padding:0;border:none;border-radius:4px;overflow:hidden;cursor:pointer}
+.panel img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.panel:hover img,.panel:focus-visible img{transform:scale(1.04)}
+.frost img{filter:blur(5px) saturate(.9);transform:scale(1.06)}
+.frost:hover img,.frost:focus-visible img{transform:scale(1.1)}
+.veil{position:absolute;inset:0}
+.ftext{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(20px,2.4vw,36px);text-align:left}
+.fbig{font-size:var(--fs-h1);line-height:1;letter-spacing:-0.01em}
+.fquote{max-width:20em;font-size:var(--fs-h3);line-height:1.3;letter-spacing:-0.01em}
+.notes{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.note{padding:6px 10px;border-radius:4px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:var(--fs-xs);line-height:1.35;letter-spacing:.01em}
+.fsmall{font-size:var(--fs-base);line-height:1.4;max-width:22em}
+.panel .cap{position:absolute;left:24px;bottom:22px;display:flex;flex-direction:column;gap:2px;text-align:left}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.lrow{display:grid;grid-template-columns:40px minmax(0,1fr) minmax(0,1.6fr) 72px;gap:16px;align-items:baseline;padding:24px 0}
+.lrow .go{text-align:right}
+.lrow:hover .go,.lrow:focus-visible .go{text-decoration:underline;text-underline-offset:4px}
+.kv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px;padding:16px 0}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px;align-items:start}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding:18px 0}
+.sec2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:24px;padding:28px 0}
+.sec2 p{margin:0 0 14px;font-size:var(--fs-base);line-height:1.7}.sec2 p:last-child{margin-bottom:0}
+.fix{display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr) minmax(0,1.2fr);gap:20px;font-size:var(--fs-base);line-height:1.45}
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.nextp:hover .nt,.nextp:focus-visible .nt{text-decoration:underline;text-underline-offset:6px}
+@media (prefers-reduced-motion:reduce){.panel img{transition:none}}
+@media (max-width:899px){
+
+.foot{grid-template-columns:repeat(2,minmax(0,1fr))}
+.prow{gap:clamp(28px,4vw,48px);margin-top:clamp(96px,14vw,160px)}
+.meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:767px){
+.nav .mono{display:none}
+.prow{grid-template-columns:1fr;gap:24px;margin-top:96px}.ptext{max-width:none}
+.lrow{grid-template-columns:32px minmax(0,1fr) auto}.lrow .desc{grid-column:2 / 4;grid-row:2}
+.kv,.about,.sec2,.cards3,.stats,.fix,.two{grid-template-columns:1fr}
+.meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+@media (max-width:479px){.foot{grid-template-columns:1fr}}
+@media (max-width:767px){.msheet{height:calc(100% - 12px);border-radius:10px 10px 0 0}.mbar{padding:10px 16px}.msheet article{padding:32px 20px 20px !important}}
+@media (pointer:coarse){.links a,.links button{padding-top:12px;padding-bottom:12px}.contact{display:inline-block;padding:12px 0}}
+.disc img,.pdisc img,.bdisc img{filter:blur(6px) saturate(.85);transform:scale(1.18)}
+.mdisc img{filter:blur(2px) saturate(.85)}
+.dfrost{position:absolute;inset:0;border-radius:50%}
+.dfrost::after{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle at 50% 50%,rgba(255,255,255,.08) 0 1px,rgba(255,255,255,0) 1px 4px)}
+.dlabel{position:absolute;left:20%;right:20%;top:65%;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:clamp(8px,.75vw,11px);letter-spacing:.14em;text-transform:uppercase;line-height:1.3}
+.dlabel b{font-family:'Inter Tight',system-ui,sans-serif;font-weight:500;font-size:clamp(10px,1vw,14px);letter-spacing:0;text-transform:none}
+
+.case{container-type:inline-size}
+.ctext{padding:6.4cqw 6.4cqw 6cqw 9cqw}
+.ctitle{font-size:clamp(13px,5.2cqw,24px)}
+.cno,.cname{font-size:clamp(9px,2.6cqw,12px)}
+.face.back{gap:5cqw;padding:clamp(14px,7.7cqw,34px)}
+.ln-h{font-size:clamp(13px,5.4cqw,24px)}
+.ln{gap:clamp(6px,3.2cqw,14px);font-size:clamp(10px,3.6cqw,16px)}
+.ln li{grid-template-columns:7.7cqw 1fr;gap:1.8cqw}
+.ln-f{font-size:clamp(9px,3.2cqw,14px)}
+.spine{width:3.6cqw}
+.ctext,.face.back{box-sizing:border-box}
+
+.dring{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.dring text{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:2.9px;font-weight:500;letter-spacing:.35px;text-transform:uppercase}
+
+.mtoggle,.mcontact{display:none}
+@media (max-width:767px){
+.nav .contact{display:none}
+.mtoggle{display:inline-flex;align-items:center;min-height:44px;margin-left:auto;padding:0;border:none;background:none;font:inherit;font-size:var(--fs-sm);color:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.links{display:none}
+.nav[data-open="true"] .links{display:flex;flex-direction:column;align-items:stretch;order:3;flex:1 0 100%;gap:0;margin:2px 0 6px;overflow:visible;font-size:var(--fs-lead);white-space:normal;animation:sx-menu .25s ease both}
+.nav[data-open="true"] .links a,.nav[data-open="true"] .links button{display:block;width:100%;padding:13px 0;text-align:left;border-top:1px solid rgba(127,127,127,.22)}
+.nav[data-open="true"] .links .sep{display:none}
+.nav[data-open="true"] .links .n{font-size:var(--fs-xs)}
+.nav[data-open="true"] .mcontact{display:block}
+@keyframes sx-menu{from{opacity:0;transform:translateY(-6px)}}
+}
+@media (prefers-reduced-motion:reduce){.nav[data-open="true"] .links{animation:none}}
+
+.nscrim{display:none}
+@media (max-width:767px){
+.nav[data-open="true"]{-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2)}
+.nscrim[data-open="true"]{display:block;position:fixed;inset:0;z-index:9;padding:0;border:none;cursor:pointer;-webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1);animation:sx-mfade .3s ease both}
+}
+@keyframes sx-mfade{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.nscrim{animation:none}}
+
+@media (max-width:767px){
+.mtoggle{justify-content:center;width:44px;height:44px;margin-right:-12px;text-decoration:none}
+.pm{position:relative;display:block;width:18px;height:18px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.pm::before,.pm::after{content:"";position:absolute;left:0;top:50%;width:18px;height:1.5px;margin-top:-.75px;background:currentColor;border-radius:1px}
+.pm::after{transform:rotate(90deg)}
+.nav[data-open="true"] .pm{transform:rotate(45deg)}
+.nav[data-open="true"]{background:rgba(255,255,255,.82) !important}
+.nav[data-open="true"] .links{position:absolute;top:100%;left:calc(-1 * var(--gx));right:calc(-1 * var(--gx));margin:0;padding:6px var(--gx) 28px;min-height:calc(100svh - 64px);box-sizing:border-box;justify-content:flex-start;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);border-top:1px solid rgba(127,127,127,.18)}
+.nav[data-open="true"] .links a:first-child,.nav[data-open="true"] .links button:first-child{border-top:none}
+}
+@media (prefers-reduced-motion:reduce){.pm{transition:none}}
+
+/* Desktop and tablet (nav not collapsed): fully transparent, no line; stays at the top while scrolling */
+@media (min-width:768px){.nav{background:transparent !important}.navin{border-bottom-color:transparent !important}}
+/* Phone: transparent with no line while the menu is closed; the frosted panel still appears when + is opened */
+@media (max-width:767px){.nav:not([data-open="true"]){background:transparent !important}.nav:not([data-open="true"]) .navin{border-bottom-color:transparent !important}}
+
+/* Reading text (case studies and About): sans for comfortable reading. Labels, numbers, stats, captions and meta stay mono. */
+article[aria-labelledby="case-title"] p:not(.eyebrow),
+article[aria-labelledby="case-title"] .cards3 > div > div:not(:first-child),
+article[aria-labelledby="case-title"] .fix > div,
+.about p,
+article[aria-labelledby="case-title"] .sec2 > div:first-child{font-family:'Inter Tight',system-ui,sans-serif}
+article[aria-labelledby="case-title"] .sec2 p{font-size:var(--fs-md);line-height:1.6}
+.about p:first-child{letter-spacing:-0.015em}
+
+/* Height test: one comparison table, then the testers' own words */
+.ttwrap{margin:0 0 12px;overflow-x:auto}
+.ttable{width:100%;border-collapse:collapse;font-size:var(--fs-sm);line-height:1.4;font-variant-numeric:tabular-nums}
+.ttable th,.ttable td{padding:11px 0 11px 16px;border-bottom:1px solid var(--rule);text-align:right;font-weight:400;vertical-align:baseline;white-space:nowrap}
+.ttable th:first-child{padding-left:0;text-align:left;white-space:normal;font-family:'Inter Tight',system-ui,sans-serif}
+.ttable thead th{font-family:'Inter Tight',system-ui,sans-serif;font-weight:500;padding-top:0}
+.ttable .tgrp th{padding-top:26px;font-size:var(--fs-xs);letter-spacing:.06em;text-transform:uppercase;color:var(--lab);font-family:inherit}
+.ttable .tkey th,.ttable .tkey td{font-weight:500;border-bottom:none}
+.ttable .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.tq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0 12px}
+.tq figure{margin:0;padding:18px 18px 16px;border-radius:6px;background:#F4F4F2;color:#111111}
+.tq blockquote{margin:0;font-family:'Inter Tight',system-ui,sans-serif;font-size:var(--fs-base);line-height:1.5}
+.tq figcaption{margin-top:12px;font-size:var(--fs-xs);color:#6E6E6E}
+@media (max-width:767px){.tq{grid-template-columns:1fr}.ttable th,.ttable td{padding-left:10px}}
+@property --t{syntax:"<angle>";inherits:true;initial-value:0deg}@property --on{syntax:"<number>";inherits:false;initial-value:0}@keyframes pl-idle{to{--t:360deg}}@media (min-width:900px) and (min-height:600px) and (prefers-reduced-motion:no-preference){@supports (animation-timeline: view()){.sleft{animation:pl-idle 7s linear infinite}.pdisc{rotate:calc(var(--t) * var(--on))}.chub{rotate:var(--t)}.bdisc{rotate:var(--t)}.bdisc .sheen{rotate:calc(var(--t) * -1)}}}
+.nowplay,.stext{transition:opacity .7s cubic-bezier(.4,0,.2,1)}.seq[data-fade] .nowplay,.seq[data-fade] .stext{opacity:0;transition-duration:.4s}.seq[data-hold] .bigd,.seq[data-hold] .stx{visibility:hidden !important;opacity:0 !important}.seq[data-hold="0"] .bigd[data-k="0"],.seq[data-hold="0"] .stx[data-k="0"],.seq[data-hold="1"] .bigd[data-k="1"],.seq[data-hold="1"] .stx[data-k="1"],.seq[data-hold="2"] .bigd[data-k="2"],.seq[data-hold="2"] .stx[data-k="2"],.seq[data-hold="3"] .bigd[data-k="3"],.seq[data-hold="3"] .stx[data-k="3"],.seq[data-hold="4"] .bigd[data-k="4"],.seq[data-hold="4"] .stx[data-k="4"]{visibility:visible !important;opacity:1 !important;transform:none !important}
+
+.modal[data-closing="true"]{animation:sx-mout .42s linear both;pointer-events:none}.modal[data-closing="true"] .msheet{animation:sx-msout .42s cubic-bezier(.4,0,1,1) both}@keyframes sx-mout{0%,30%{opacity:1}to{opacity:0}}@keyframes sx-msout{to{opacity:.6;transform:translateY(40px) scale(.985)}}@media (prefers-reduced-motion:reduce){.modal[data-closing="true"],.modal[data-closing="true"] .msheet{animation:none}}@media (hover:hover){.pdisc{transition:scale .45s cubic-bezier(.2,.8,.2,1),filter .45s ease}.pdisc:hover,.pdisc:focus-visible{scale:1.07;filter:brightness(1.14)}}
+</style>
+</helmet>
+<div id="top" style="--gx: clamp(20px, 5vw, 40px); min-height: 100vh; background: {{bg}}; color: {{fg}}; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: var(--fs-base); line-height: 1.5">
+
+<header class="nav" data-open="{{navOpen}}" style="background: {{navNow}}"><div class="navin" style="border-bottom: 1px solid {{rule}}">
+<nav class="links" id="site-links" aria-label="Site" style="color: {{dim}}"><button type="button" onClick="{{goHome}}" style="color: {{workColor}}"><span class="n" style="color: {{label}}">01</span>Work</button><button type="button" onClick="{{goAbout}}" style="color: {{aboutColor}}"><span class="n" style="color: {{label}}">02</span>About</button><span class="sep" aria-hidden="true" style="background: {{rule}}"></span><a href="https://www.linkedin.com/in/zack-su-642077183/" target="_blank" rel="noopener">LinkedIn ↗</a><span class="sep" aria-hidden="true" style="background: {{rule}}"></span><a class="mcontact" href="mailto:ben070411@gmail.com">Contact</a></nav>
+<a class="contact" href="mailto:ben070411@gmail.com">Contact</a>
+<button type="button" class="mtoggle" onClick="{{toggleNav}}" aria-expanded="{{navOpen}}" aria-controls="site-links" aria-label="{{navLabel}}"><span class="pm" aria-hidden="true"></span></button>
+</div></header>
+<button type="button" class="nscrim" data-open="{{navOpen}}" onClick="{{toggleNav}}" tabindex="-1" aria-label="Close menu" style="background: {{scrimBg}}"></button>
+<main class="work" style="padding: 0 calc(var(--gx) - 12px) 40px">
+<sc-if value="{{isWork}}" hint-placeholder-val="{{ true }}">
+<section aria-label="Introduction" style="max-width: 1320px; margin: 0 auto; padding: clamp(56px, 9vw, 112px) 12px 24px; box-sizing: border-box">
+<h1 style="margin: 0; max-width: 24em; font-family: 'Inter Tight', system-ui, sans-serif; font-size: var(--fs-display); font-weight: 400; line-height: 1.2; letter-spacing: -0.02em" aria-label="Hello, I’m Zack. {{heroSoft}}"><sc-for list="{{heroWords}}" as="w" hint-placeholder-count="30"><span class="hw" aria-hidden="true" style="color: {{w.c}}; animation-delay: {{w.d}}">{{w.t}}</span></sc-for></h1>
+</section>
+<section class="seq" aria-label="Projects, played one at a time">
+<div class="stage">
+<div class="sleft">
+<div class="player" style="border: 1px solid {{rule}}"><span class="pgrille" aria-hidden="true"></span><span class="prail" aria-hidden="true"></span><span class="pneck" aria-hidden="true"></span><span class="plobe t" aria-hidden="true"></span><span class="plobe b" aria-hidden="true"></span><span class="pslot" aria-hidden="true" style="top: calc(var(--pad) - 5px + var(--step) * 0)"></span><span class="pslot" aria-hidden="true" style="top: calc(var(--pad) - 5px + var(--step) * 1)"></span><span class="pslot" aria-hidden="true" style="top: calc(var(--pad) - 5px + var(--step) * 2)"></span><span class="pslot" aria-hidden="true" style="top: calc(var(--pad) - 5px + var(--step) * 3)"></span><span class="pslot" aria-hidden="true" style="top: calc(var(--pad) - 5px + var(--step) * 4)"></span><span class="reader" aria-hidden="true"><span class="cplate"></span><span class="carc"></span><span class="chub"></span><span class="led"></span></span><button type="button" class="pdisc first" data-k="0" onClick="{{p2.spin}}" aria-label="Play GoAhead" style="top: calc(var(--pad) + var(--step) * 0); animation-range: contain 0% contain 20%"><img src="assets/e1a9748eb6f7664da03b9c5e55ace581.jpg" alt="" style="object-position: 50% 50%"><span class="dfrost" aria-hidden="true" style="background: linear-gradient(160deg, rgba(18, 18, 22, 0.58), rgba(18, 18, 22, 0.3))"></span><span class="phub" aria-hidden="true"></span></button><button type="button" class="pdisc mid" data-k="1" onClick="{{p0.spin}}" aria-label="Play Catholic Foundation" style="top: calc(var(--pad) + var(--step) * 1); animation-range: contain 20% contain 40%"><img src="assets/a89f0a21231a1bbc50d045b719d5022c.jpg" alt="" style="object-position: 50% 50%"><span class="dfrost" aria-hidden="true" style="background: linear-gradient(160deg, rgba(250, 250, 247, 0.8), rgba(236, 238, 240, 0.56))"></span><span class="phub" aria-hidden="true"></span></button><button type="button" class="pdisc mid" data-k="2" onClick="{{p3.spin}}" aria-label="Play Future Oasis" style="top: calc(var(--pad) + var(--step) * 2); animation-range: contain 40% contain 60%"><img src="assets/9c0071848124ca07b25831e61b0149c1.jpg" alt="" style="object-position: 50% 55%"><span class="dfrost" aria-hidden="true" style="background: linear-gradient(160deg, rgba(18, 18, 22, 0.52), rgba(18, 18, 22, 0.26))"></span><span class="phub" aria-hidden="true"></span></button><button type="button" class="pdisc mid" data-k="3" onClick="{{p4.spin}}" aria-label="Play Brand Marketing" style="top: calc(var(--pad) + var(--step) * 3); animation-range: contain 60% contain 80%"><img src="assets/1ec80433ec6ae6f6bfeb6599b0a7f7b5.jpg" alt="" style="object-position: 65% 25%"><span class="dfrost" aria-hidden="true" style="background: linear-gradient(160deg, rgba(250, 250, 247, 0.66), rgba(240, 240, 236, 0.4))"></span><span class="phub" aria-hidden="true"></span></button><button type="button" class="pdisc last" data-k="4" onClick="{{p1.spin}}" aria-label="Play Production Line Research" style="top: calc(var(--pad) + var(--step) * 4); animation-range: contain 80% contain 100%"><img src="assets/0eb52f57a77cdb5bd1651aa1be8ff9f9.jpg" alt="" style="object-position: 50% 50%"><span class="dfrost" aria-hidden="true" style="background: linear-gradient(160deg, rgba(250, 250, 247, 0.84), rgba(238, 236, 230, 0.62))"></span><span class="phub" aria-hidden="true"></span></button><span class="pedge" aria-hidden="true"></span><span class="plabel" style="color: #26282B">05 discs</span></div>
+<div class="nowplay"><div class="bigd first" data-k="0" style="animation-range: contain 0% contain 20%"><button type="button" class="bdisc" onClick="{{p2.pick}}" aria-label="Open GoAhead" style="animation-range: contain 0% contain 20%"><img src="assets/e1a9748eb6f7664da03b9c5e55ace581.jpg" alt="" style="object-position: 50% 50%"><span class="dfrost" aria-hidden="true" style="background: linear-gradient(160deg, rgba(18, 18, 22, 0.58), rgba(18, 18, 22, 0.3))"></span><svg class="dring" viewBox="0 0 100 100" aria-hidden="true" style="color: #FFFFFF"><defs><path id="dr1" d="M 50,50 m -42,0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0"></path></defs><text fill="currentColor" text-anchor="middle"><textPath href="#dr1" startOffset="25%">No. 01 · GoAhead</textPath></text></svg><span class="sheen" aria-hidden="true"></span><span class="hub" aria-hidden="true"></span></button><span class="bcap" style="color: {{label}}">Now playing · No. 01 / 05</span></div><div class="bigd mid" data-k="1" style="animation-range: contain 20% contain 40%"><button type="button" class="bdisc" onClick="{{p0.pick}}" aria-label="Open Catholic Foundation" style="animation-range: contain 20% contain 40%"><img src="assets/a89f0a21231a1bbc50d045b719d5022c.jpg" alt="" style="object-position: 50% 50%"><span class="dfrost" aria-hidden="true" style="background: linear-gradient(160deg, rgba(250, 250, 247, 0.8), rgba(236, 238, 240, 0.56))"></span><svg class="dring" viewBox="0 0 100 100" aria-hidden="true" style="color: #111111"><defs><path id="dr2" d="M 50,50 m -42,0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0"></path></defs><text fill="currentColor" text-anchor="middle"><textPath href="#dr2" startOffset="25%">No. 02 · Catholic Foundation</textPath></text></svg><span class="sheen" aria-hidden="true"></span><span class="hub" aria-hidden="true"></span></button><span class="bcap" style="color: {{label}}">Now playing · No. 02 / 05</span></div><div class="bigd mid" data-k="2" style="animation-range: contain 40% contain 60%"><button type="button" class="bdisc" onClick="{{p3.pick}}" aria-label="Open Future Oasis" style="animation-range: contain 40% contain 60%"><img src="assets/9c0071848124ca07b25831e61b0149c1.jpg" alt="" style="object-position: 50% 55%"><span class="dfrost" aria-hidden="true" style="background: linear-gradient(160deg, rgba(18, 18, 22, 0.52), rgba(18, 18, 22, 0.26))"></span><svg class="dring" viewBox="0 0 100 100" aria-hidden="true" style="color: #FFFFFF"><defs><path id="dr3" d="M 50,50 m -42,0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0"></path></defs><text fill="currentColor" text-anchor="middle"><textPath href="#dr3" startOffset="25%">No. 03 · Future Oasis</textPath></text></svg><span class="sheen" aria-hidden="true"></span><span class="hub" aria-hidden="true"></span></button><span class="bcap" style="color: {{label}}">Now playing · No. 03 / 05</span></div><div class="bigd mid" data-k="3" style="animation-range: contain 60% contain 80%"><button type="button" class="bdisc" onClick="{{p4.pick}}" aria-label="Open Brand Marketing" style="animation-range: contain 60% contain 80%"><img src="assets/1ec80433ec6ae6f6bfeb6599b0a7f7b5.jpg" alt="" style="object-position: 65% 25%"><span class="dfrost" aria-hidden="true" style="background: linear-gradient(160deg, rgba(250, 250, 247, 0.66), rgba(240, 240, 236, 0.4))"></span><svg class="dring" viewBox="0 0 100 100" aria-hidden="true" style="color: #111111"><defs><path id="dr4" d="M 50,50 m -42,0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0"></path></defs><text fill="currentColor" text-anchor="middle"><textPath href="#dr4" startOffset="25%">No. 04 · Brand Marketing</textPath></text></svg><span class="sheen" aria-hidden="true"></span><span class="hub" aria-hidden="true"></span></button><span class="bcap" style="color: {{label}}">Now playing · No. 04 / 05</span></div><div class="bigd last" data-k="4" style="animation-range: contain 80% contain 100%"><button type="button" class="bdisc" onClick="{{p1.pick}}" aria-label="Open Production Line Research" style="animation-range: contain 80% contain 100%"><img src="assets/0eb52f57a77cdb5bd1651aa1be8ff9f9.jpg" alt="" style="object-position: 50% 50%"><span class="dfrost" aria-hidden="true" style="background: linear-gradient(160deg, rgba(250, 250, 247, 0.84), rgba(238, 236, 230, 0.62))"></span><svg class="dring" viewBox="0 0 100 100" aria-hidden="true" style="color: #111111"><defs><path id="dr5" d="M 50,50 m -42,0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0"></path></defs><text fill="currentColor" text-anchor="middle"><textPath href="#dr5" startOffset="25%">No. 05 · Production Line Research</textPath></text></svg><span class="sheen" aria-hidden="true"></span><span class="hub" aria-hidden="true"></span></button><span class="bcap" style="color: {{label}}">Now playing · No. 05 / 05</span></div></div>
+</div>
+<div class="sright"><div class="stext">
+<div class="stx first" data-k="0" style="animation-range: contain 0% contain 20%"><div class="ptext"><div class="idx" style="color: {{label}}">01 — GRADUATION PROJECT · MOBILE APP</div><h2 id="seq2">GoAhead</h2><p style="color: {{label}}">Planning tools that help Gen Z keep study, work and life apart.</p><ol class="stl" style="border-top: 1px solid {{rule}}"><li><span class="tn">01</span><span>95 survey responses from university and Facebook groups</span></li><li><span class="tn">02</span><span>Built on Parkinson’s Law, Ivy Lee and GTD</span></li><li><span class="tn">03</span><span>Android Studio and Java prototype</span></li></ol><button type="button" class="go" onClick="{{p2.pick}}">View Project →</button></div></div>
+<div class="stx mid" data-k="1" style="animation-range: contain 20% contain 40%"><div class="ptext"><div class="idx" style="color: {{label}}">02 — UX RESEARCH · INFORMATION ARCHITECTURE</div><h2 id="seq0">Catholic Foundation</h2><p style="color: {{label}}">Restructuring a community foundation’s website so older adults can find the services meant for them.</p><ol class="stl" style="border-top: 1px solid {{rule}}"><li><span class="tn">01</span><span>8 → 6 top-level sections</span></li><li><span class="tn">02</span><span>My concept chosen by team vote, 4–2</span></li><li><span class="tn">03</span><span>Built in Vue.js and Tailwind CSS</span></li></ol><button type="button" class="go" onClick="{{p0.pick}}">View Project →</button></div></div>
+<div class="stx mid" data-k="2" style="animation-range: contain 40% contain 60%"><div class="ptext"><div class="idx" style="color: {{label}}">03 — 00 DESIGN LAB · SOCIAL MEDIA · EXHIBITION</div><h2 id="seq3">Future Oasis</h2><p style="color: {{label}}">Writing design stories for social media, then helping turn one into an exhibition.</p><ol class="stl" style="border-top: 1px solid {{rule}}"><li><span class="tn">01</span><span>Researched and wrote features · our top one reached 270,000</span></li><li><span class="tn">02</span><span>Vendor liaison and on-site material checks</span></li><li><span class="tn">03</span><span>Forum exhibition for Taiwan Design Research Institute, 2021</span></li></ol><button type="button" class="go" onClick="{{p3.pick}}">View Project →</button></div></div>
+<div class="stx mid" data-k="3" style="animation-range: contain 60% contain 80%"><div class="ptext"><div class="idx" style="color: {{label}}">04 — BRAND · SOCIAL · ADS · SEO</div><h2 id="seq4">Brand Marketing</h2><p style="color: {{label}}">Running social for a young fashion brand’s new menswear line, and reading the data behind every post.</p><ol class="stl" style="border-top: 1px solid {{rule}}"><li><span class="tn">01</span><span>Followers grew from about 500 to nearly 10,000</span></li><li><span class="tn">02</span><span>Data tracking and product promotion</span></li><li><span class="tn">03</span><span>Robinmay, Taipei, 2023–24</span></li></ol><button type="button" class="go" onClick="{{p4.pick}}">View Project →</button></div></div>
+<div class="stx last" data-k="4" style="animation-range: contain 80% contain 100%"><div class="ptext"><div class="idx" style="color: {{label}}">05 — FIELD RESEARCH · INTERNSHIP</div><h2 id="seq1">Production Line Research</h2><p style="color: {{label}}">Two months on a packing line: observing the work, measuring the stations and testing heights with workers.</p><ol class="stl" style="border-top: 1px solid {{rule}}"><li><span class="tn">01</span><span>8 changes proposed</span></li><li><span class="tn">02</span><span>Table 83 cm vs 103–115 cm in BIFMA G1</span></li><li><span class="tn">03</span><span>Ache and soreness complaints down about 50–60%</span></li></ol><button type="button" class="go" onClick="{{p1.pick}}">View Project →</button></div></div>
+</div></div>
+</div>
+</section>
+<div class="rows">
+<section class="prow shelfrow" aria-labelledby="shelf-h">
+<div class="pimg"><div class="shelf" style="border-bottom: 1px solid {{rule}}"><button type="button" class="sp" data-pulled="{{s2.pulled}}" onClick="{{s2.pick}}" aria-label="Open GoAhead"><img src="assets/e1a9748eb6f7664da03b9c5e55ace581.jpg" alt=""><span class="sv" aria-hidden="true" style="background: rgba(16, 16, 16, 0.55)"></span><span class="st" style="color: #FFFFFF"><span class="sn">01</span><span class="sname">GoAhead</span><span class="srib" aria-hidden="true"></span></span></button><button type="button" class="sp" data-pulled="{{s0.pulled}}" onClick="{{s0.pick}}" aria-label="Open Catholic Foundation"><img src="assets/a89f0a21231a1bbc50d045b719d5022c.jpg" alt=""><span class="sv" aria-hidden="true" style="background: rgba(255, 255, 255, 0.66)"></span><span class="st" style="color: #111111"><span class="sn">02</span><span class="sname">Catholic Foundation</span><span class="srib" aria-hidden="true"></span></span></button><button type="button" class="sp" data-pulled="{{s3.pulled}}" onClick="{{s3.pick}}" aria-label="Open Future Oasis"><img src="assets/9c0071848124ca07b25831e61b0149c1.jpg" alt=""><span class="sv" aria-hidden="true" style="background: rgba(16, 16, 16, 0.55)"></span><span class="st" style="color: #FFFFFF"><span class="sn">03</span><span class="sname">Future Oasis</span><span class="srib" aria-hidden="true"></span></span></button><button type="button" class="sp" data-pulled="{{s4.pulled}}" onClick="{{s4.pick}}" aria-label="Open Brand Marketing"><img src="assets/1ec80433ec6ae6f6bfeb6599b0a7f7b5.jpg" alt=""><span class="sv" aria-hidden="true" style="background: rgba(255, 255, 255, 0.66)"></span><span class="st" style="color: #111111"><span class="sn">04</span><span class="sname">Brand Marketing</span><span class="srib" aria-hidden="true"></span></span></button><button type="button" class="sp" data-pulled="{{s1.pulled}}" onClick="{{s1.pick}}" aria-label="Open Production Line Research"><img src="assets/0eb52f57a77cdb5bd1651aa1be8ff9f9.jpg" alt=""><span class="sv" aria-hidden="true" style="background: rgba(255, 255, 255, 0.66)"></span><span class="st" style="color: #111111"><span class="sn">05</span><span class="sname">Production Line Research</span><span class="srib" aria-hidden="true"></span></span></button></div></div>
+<div class="ptext"><div class="idx" style="color: {{label}}">00 — INDEX</div><h2 id="shelf-h">Five projects on the shelf</h2><p style="color: {{label}}">Pull one out to open it, or keep scrolling to see them all in order.</p></div>
+</section>
+<section class="prow" aria-labelledby="row2">
+<div class="pimg cdcol"><div class="cd" data-open="{{c2.open}}"><div class="case">
+<div class="tray" aria-hidden="true"><span class="tray-hub"></span><span class="disc"><img aria-hidden="true" width="996" height="559" src="assets/e1a9748eb6f7664da03b9c5e55ace581.jpg" alt="" style="object-position: 50% 50%"><span class="dfrost" aria-hidden="true" style="background: linear-gradient(160deg, rgba(18, 18, 22, 0.58), rgba(18, 18, 22, 0.3))"></span><svg class="dring" viewBox="0 0 100 100" aria-hidden="true" style="color: #FFFFFF"><defs><path id="dr6" d="M 50,50 m -42,0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0"></path></defs><text fill="currentColor" text-anchor="middle"><textPath href="#dr6" startOffset="25%">No. 01 · GoAhead</textPath></text></svg><span class="sheen"></span><span class="hub"></span></span></div>
+<button type="button" class="lid" onClick="{{c2.toggle}}" aria-expanded="{{c2.open}}" aria-label="GoAhead: open or close the case"><span class="face front"><img class="cvimg" width="996" height="559" src="assets/e1a9748eb6f7664da03b9c5e55ace581.jpg" alt="GoAhead app screens" style="object-position: 50% 50%"><span class="veil" aria-hidden="true" style="background: linear-gradient(180deg, rgba(16, 16, 16, 0.78) 0%, rgba(16, 16, 16, 0.3) 40%, rgba(16, 16, 16, 0.3) 55%, rgba(16, 16, 16, 0.82) 100%)"></span><span class="ctext" style="color: #FFFFFF"><span class="cno">No. 01 / 05</span><span class="ctitle">Time-management apps made planning feel like extra work.</span><span class="cname">GoAhead</span></span><span class="spine" aria-hidden="true"></span><span class="gloss" aria-hidden="true"></span></span><span class="face back"><span class="ln-h">No. 01 — GoAhead</span><ol class="ln"><li><span class="tn">01</span><span>95 survey responses from university and Facebook groups</span></li><li><span class="tn">02</span><span>Built on Parkinson’s Law, Ivy Lee and GTD</span></li><li><span class="tn">03</span><span>Android Studio and Java prototype</span></li></ol><span class="ln-f">Graduation Project · Mobile App</span></span></button>
+</div></div><p class="cdhint" style="color: {{label}}">{{c2.hint}}</p></div>
+<div class="ptext"><div class="idx" style="color: {{label}}">01 — GRADUATION PROJECT · MOBILE APP</div><h2 id="row2">GoAhead</h2><p style="color: {{label}}">Planning tools that help Gen Z keep study, work and life apart.</p><button type="button" class="go" onClick="{{p2.pick}}">View Project →</button></div>
+</section>
+<section class="prow" aria-labelledby="row0">
+<div class="pimg cdcol"><div class="cd" data-open="{{c0.open}}"><div class="case">
+<div class="tray" aria-hidden="true"><span class="tray-hub"></span><span class="disc"><img aria-hidden="true" width="1396" height="783" src="assets/a89f0a21231a1bbc50d045b719d5022c.jpg" alt="" style="object-position: 50% 50%"><span class="dfrost" aria-hidden="true" style="background: linear-gradient(160deg, rgba(250, 250, 247, 0.8), rgba(236, 238, 240, 0.56))"></span><svg class="dring" viewBox="0 0 100 100" aria-hidden="true" style="color: #111111"><defs><path id="dr7" d="M 50,50 m -42,0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0"></path></defs><text fill="currentColor" text-anchor="middle"><textPath href="#dr7" startOffset="25%">No. 02 · Catholic Foundation</textPath></text></svg><span class="sheen"></span><span class="hub"></span></span></div>
+<button type="button" class="lid" onClick="{{c0.toggle}}" aria-expanded="{{c0.open}}" aria-label="Catholic Foundation: open or close the case"><span class="face front"><img class="cvimg" width="1396" height="783" src="assets/a89f0a21231a1bbc50d045b719d5022c.jpg" alt="Redesigned Catholic Foundation homepage" style="object-position: 50% 50%"><span class="veil" aria-hidden="true" style="background: linear-gradient(180deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.32) 40%, rgba(255, 255, 255, 0.32) 55%, rgba(255, 255, 255, 0.88) 100%)"></span><span class="ctext" style="color: #111111"><span class="cno">No. 02 / 05</span><span class="ctitle">First-time older visitors couldn’t tell the services apart.</span><span class="cname">Catholic Foundation</span></span><span class="spine" aria-hidden="true"></span><span class="gloss" aria-hidden="true"></span></span><span class="face back"><span class="ln-h">No. 02 — Catholic Foundation</span><ol class="ln"><li><span class="tn">01</span><span>8 → 6 top-level sections</span></li><li><span class="tn">02</span><span>My concept chosen by team vote, 4–2</span></li><li><span class="tn">03</span><span>Built in Vue.js and Tailwind CSS</span></li></ol><span class="ln-f">Ux Research · Information Architecture</span></span></button>
+</div></div><p class="cdhint" style="color: {{label}}">{{c0.hint}}</p></div>
+<div class="ptext"><div class="idx" style="color: {{label}}">02 — UX RESEARCH · INFORMATION ARCHITECTURE</div><h2 id="row0">Catholic Foundation</h2><p style="color: {{label}}">Restructuring a community foundation’s website so older adults can find the services meant for them.</p><button type="button" class="go" onClick="{{p0.pick}}">View Project →</button></div>
+</section>
+<section class="prow" aria-labelledby="row3">
+<div class="pimg cdcol"><div class="cd" data-open="{{c3.open}}"><div class="case">
+<div class="tray" aria-hidden="true"><span class="tray-hub"></span><span class="disc"><img aria-hidden="true" width="996" height="867" src="assets/9c0071848124ca07b25831e61b0149c1.jpg" alt="" style="object-position: 50% 55%"><span class="dfrost" aria-hidden="true" style="background: linear-gradient(160deg, rgba(18, 18, 22, 0.52), rgba(18, 18, 22, 0.26))"></span><svg class="dring" viewBox="0 0 100 100" aria-hidden="true" style="color: #FFFFFF"><defs><path id="dr8" d="M 50,50 m -42,0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0"></path></defs><text fill="currentColor" text-anchor="middle"><textPath href="#dr8" startOffset="25%">No. 03 · Future Oasis</textPath></text></svg><span class="sheen"></span><span class="hub"></span></span></div>
+<button type="button" class="lid" onClick="{{c3.toggle}}" aria-expanded="{{c3.open}}" aria-label="Future Oasis: open or close the case"><span class="face front"><img class="cvimg" width="996" height="867" src="assets/9c0071848124ca07b25831e61b0149c1.jpg" alt="Visitors at the Future Oasis forum exhibition" style="object-position: 50% 55%"><span class="veil" aria-hidden="true" style="background: linear-gradient(180deg, rgba(16, 16, 16, 0.78) 0%, rgba(16, 16, 16, 0.3) 40%, rgba(16, 16, 16, 0.3) 55%, rgba(16, 16, 16, 0.82) 100%)"></span><span class="ctext" style="color: #FFFFFF"><span class="cno">No. 03 / 05</span><span class="ctitle">From writing the story to getting the room ready.</span><span class="cname">Future Oasis</span></span><span class="spine" aria-hidden="true"></span><span class="gloss" aria-hidden="true"></span></span><span class="face back"><span class="ln-h">No. 03 — Future Oasis</span><ol class="ln"><li><span class="tn">01</span><span>Researched and wrote features · our top one reached 270,000</span></li><li><span class="tn">02</span><span>Vendor liaison and on-site material checks</span></li><li><span class="tn">03</span><span>Forum exhibition for Taiwan Design Research Institute, 2021</span></li></ol><span class="ln-f">00 Design Lab · Social Media · Exhibition</span></span></button>
+</div></div><p class="cdhint" style="color: {{label}}">{{c3.hint}}</p></div>
+<div class="ptext"><div class="idx" style="color: {{label}}">03 — 00 DESIGN LAB · SOCIAL MEDIA · EXHIBITION</div><h2 id="row3">Future Oasis</h2><p style="color: {{label}}">Writing design stories for social media, then helping turn one into an exhibition.</p><button type="button" class="go" onClick="{{p3.pick}}">View Project →</button></div>
+</section>
+<section class="prow" aria-labelledby="row4">
+<div class="pimg cdcol"><div class="cd" data-open="{{c4.open}}"><div class="case">
+<div class="tray" aria-hidden="true"><span class="tray-hub"></span><span class="disc"><img aria-hidden="true" width="726" height="483" src="assets/1ec80433ec6ae6f6bfeb6599b0a7f7b5.jpg" alt="" style="object-position: 65% 25%"><span class="dfrost" aria-hidden="true" style="background: linear-gradient(160deg, rgba(250, 250, 247, 0.66), rgba(240, 240, 236, 0.4))"></span><svg class="dring" viewBox="0 0 100 100" aria-hidden="true" style="color: #111111"><defs><path id="dr9" d="M 50,50 m -42,0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0"></path></defs><text fill="currentColor" text-anchor="middle"><textPath href="#dr9" startOffset="25%">No. 04 · Brand Marketing</textPath></text></svg><span class="sheen"></span><span class="hub"></span></span></div>
+<button type="button" class="lid" onClick="{{c4.toggle}}" aria-expanded="{{c4.open}}" aria-label="Brand Marketing: open or close the case"><span class="face front"><img class="cvimg" width="726" height="483" src="assets/1ec80433ec6ae6f6bfeb6599b0a7f7b5.jpg" alt="Campaign photo: model seated with a chain bag" style="object-position: 65% 25%"><span class="veil" aria-hidden="true" style="background: linear-gradient(180deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.32) 40%, rgba(255, 255, 255, 0.32) 55%, rgba(255, 255, 255, 0.88) 100%)"></span><span class="ctext" style="color: #111111"><span class="cno">No. 04 / 05</span><span class="ctitle">Planning the shoots, ads and SEO articles for a new menswear line.</span><span class="cname">Brand Marketing</span></span><span class="spine" aria-hidden="true"></span><span class="gloss" aria-hidden="true"></span></span><span class="face back"><span class="ln-h">No. 04 — Brand Marketing</span><ol class="ln"><li><span class="tn">01</span><span>Followers grew from about 500 to nearly 10,000</span></li><li><span class="tn">02</span><span>Data tracking and product promotion</span></li><li><span class="tn">03</span><span>Robinmay, Taipei, 2023–24</span></li></ol><span class="ln-f">Brand · Social · Ads · Seo</span></span></button>
+</div></div><p class="cdhint" style="color: {{label}}">{{c4.hint}}</p></div>
+<div class="ptext"><div class="idx" style="color: {{label}}">04 — BRAND · SOCIAL · ADS · SEO</div><h2 id="row4">Brand Marketing</h2><p style="color: {{label}}">Running social for a young fashion brand’s new menswear line, and reading the data behind every post.</p><button type="button" class="go" onClick="{{p4.pick}}">View Project →</button></div>
+</section>
+<section class="prow" aria-labelledby="row1">
+<div class="pimg cdcol"><div class="cd" data-open="{{c1.open}}"><div class="case">
+<div class="tray" aria-hidden="true"><span class="tray-hub"></span><span class="disc"><img aria-hidden="true" width="431" height="515" src="assets/0eb52f57a77cdb5bd1651aa1be8ff9f9.jpg" alt="" style="object-position: 50% 50%"><span class="dfrost" aria-hidden="true" style="background: linear-gradient(160deg, rgba(250, 250, 247, 0.84), rgba(238, 236, 230, 0.62))"></span><svg class="dring" viewBox="0 0 100 100" aria-hidden="true" style="color: #111111"><defs><path id="dr10" d="M 50,50 m -42,0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0"></path></defs><text fill="currentColor" text-anchor="middle"><textPath href="#dr10" startOffset="25%">No. 05 · Production Line Research</textPath></text></svg><span class="sheen"></span><span class="hub"></span></span></div>
+<button type="button" class="lid" onClick="{{c1.toggle}}" aria-expanded="{{c1.open}}" aria-label="Production Line Research: open or close the case"><span class="face front"><img class="cvimg" width="431" height="515" src="assets/0eb52f57a77cdb5bd1651aa1be8ff9f9.jpg" alt="Packing instruction board on the production line" style="object-position: 50% 50%"><span class="veil" aria-hidden="true" style="background: linear-gradient(180deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.32) 40%, rgba(255, 255, 255, 0.32) 55%, rgba(255, 255, 255, 0.88) 100%)"></span><span class="ctext" style="color: #111111"><span class="cno">No. 05 / 05</span><span class="ctitle">One working height that suits both men and women, easing the strain of poor posture.</span><span class="cname">Production Line Research</span></span><span class="spine" aria-hidden="true"></span><span class="gloss" aria-hidden="true"></span></span><span class="face back"><span class="ln-h">No. 05 — Production Line Research</span><ol class="ln"><li><span class="tn">01</span><span>8 changes proposed</span></li><li><span class="tn">02</span><span>Table 83 cm vs 103–115 cm in BIFMA G1</span></li><li><span class="tn">03</span><span>Ache and soreness complaints down about 50–60%</span></li></ol><span class="ln-f">Field Research · Internship</span></span></button>
+</div></div><p class="cdhint" style="color: {{label}}">{{c1.hint}}</p></div>
+<div class="ptext"><div class="idx" style="color: {{label}}">05 — FIELD RESEARCH · INTERNSHIP</div><h2 id="row1">Production Line Research</h2><p style="color: {{label}}">Two months on a packing line: observing the work, measuring the stations and testing heights with workers.</p><button type="button" class="go" onClick="{{p1.pick}}">View Project →</button></div>
+</section>
+</div>
+<sc-if value="{{showCta}}" hint-placeholder-val="{{ false }}">
+<div style="max-width: 1320px; margin: 0 auto; padding: 200px 12px 0; box-sizing: border-box">
+<p style="margin: 0; max-width: 24em; font-family: 'Inter Tight', system-ui, sans-serif; font-size: var(--fs-display); line-height: 1.2; letter-spacing: -0.02em">{{ctaLead}} <span style="color: {{soft}}">{{ctaSoft}}</span></p>
+<button type="button" onClick="{{copyMail}}" title="Copy email address" class="pill" style="margin-top: 24px; background: {{fg}}; color: {{bg}}">{{mailText}}</button>
+<span role="status" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">{{copiedMsg}}</span>
+</div>
+</sc-if>
+<div style="max-width: 1320px; margin: 0 auto; padding: 0 12px; box-sizing: border-box">
+<section aria-labelledby="side-h" style="margin-top: {{sideTop}}">
+<h2 id="side-h" style="margin: 0; padding-bottom: 24px; font-family: 'Inter Tight', system-ui, sans-serif; font-size: var(--fs-h2); font-weight: 400; line-height: 1.1; letter-spacing: -0.02em; color: {{fg}}; border-bottom: 1px solid {{rule}}">Side projects</h2>
+<a href="https://zack-oo-code.github.io/wwilson.yoga/" target="_blank" rel="noopener" class="lrow" style="border-bottom: 1px solid {{rule}}"><span style="color: {{label}}">01</span><span style="font-size: var(--fs-md); line-height: 1.3">Yoga teacher brand</span><span class="desc" style="color: {{dim}}">Brought a yoga teacher’s brand together: social media, photo and video shoots, the website and its booking setup, and promotion for in-person events.</span><span class="go" style="font-size: var(--fs-base); white-space: nowrap">Visit ↗</span></a>
+<div class="lrow"><span style="color: {{label}}">02</span><span style="font-size: var(--fs-md); line-height: 1.3">connect.hex</span><span class="desc" style="color: {{dim}}">An online magazine about connection: body and mind, people, ideas. In progress.</span><span class="go" style="font-size: var(--fs-base); white-space: nowrap">Soon</span></div>
+</section>
+</div>
+</sc-if>
+<sc-if value="{{isProject}}" hint-placeholder-val="{{ false }}">
+<div class="modal" data-closing="{{mClosing}}"><button type="button" class="mback" onClick="{{goWork}}" aria-label="Close the project and go back"></button>
+<div class="msheet" id="msheet" role="dialog" aria-modal="true" aria-labelledby="case-title" style="background: {{bg}}">
+<div class="mbar" style="background: {{navbg}}; border-bottom: 1px solid {{rule}}"><span class="mtitle"><span class="mdisc" aria-hidden="true"><img src="{{selImg}}" alt=""></span><span style="color: {{label}}">{{caseCount}}</span><span>{{selName}}</span></span><button type="button" class="mclose" onClick="{{goWork}}">Close ×</button></div>
+<article aria-labelledby="case-title" style="max-width: 1320px; margin: 0 auto; padding: 48px 24px 24px; box-sizing: border-box">
+<sc-if value="{{v0}}" hint-placeholder-val="{{ true }}">
+<div>
+<p class="eyebrow" style="margin: 0 0 10px; color: {{label}}">Labour Bureau programme · Catholic Foundation, Taichung</p>
+<h1 id="case-title" style="margin: 0; font-family: 'Inter Tight', system-ui, sans-serif; font-size: var(--fs-h1); font-weight: 500; line-height: 1.05; letter-spacing: -0.025em">Catholic Foundation</h1>
+<p style="margin: 12px 0 0; max-width: 40em; font-size: var(--fs-md); line-height: 1.5; color: {{dim}}">Restructuring a community foundation’s website so older adults can find the services meant for them.</p>
+<div class="meta" style="margin: 32px 0 24px; border-top: 1px solid {{rule}}; border-bottom: 1px solid {{rule}}"><div><div style="color: {{label}}">Role</div><div>UX design and research, sitemap, visual concept</div></div><div><div style="color: {{label}}">Timeline</div><div>5 weeks</div></div><div><div style="color: {{label}}">Team</div><div>5 people, including designer Gunana</div></div><div><div style="color: {{label}}">Built with</div><div>Figma, Vue.js, Tailwind CSS, GitHub, Notion</div></div></div>
+<figure style="margin: 0 0 12px"><img width="1396" height="783" src="assets/a89f0a21231a1bbc50d045b719d5022c.jpg" alt="Redesigned Catholic Foundation homepage" style="display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid {{rule}}"></figure>
+<p style="margin: 32px 0 8px; max-width: 40em; font-size: var(--fs-lead); line-height: 1.55">As Taiwan’s population ages, opportunities for community connection and companionship become increasingly important. For a Labour Bureau programme, our team rethought a Catholic community foundation’s website in Taichung: fixing the structure of the whole site while keeping its community services front and centre.</p>
+<div class="sec2" style="border-top: 1px solid {{rule}}"><div style="color: {{label}}">01 · Motivation</div><div><p>User testing and discussions with older adults revealed that the site’s structure and navigation made key functions difficult to recognise. First-time visitors struggled to understand service categories, find relevant information and work out where to go next.</p><p>These findings pointed to a more accessible, welcoming experience: clearer navigation, a stronger visual hierarchy and a guided consultation process.</p></div></div>
+<figure style="margin: 0 0 12px"><div style="background: {{panel}}; border-radius: 6px; padding: 5% 0; display: flex; justify-content: center"><img width="948" height="1241" src="assets/31902cc3521b677e54165340d8cb47b1.jpg" alt="The original foundation website" style="display: block; width: 58%; height: auto; border-radius: 4px"></div><figcaption style="margin-top: 8px; font-size: var(--fs-sm); color: {{label}}">The original website</figcaption></figure>
+<div class="sec2" style="border-top: 1px solid {{rule}}"><div style="color: {{label}}">02 · Key challenges</div><div><p>Team discussions identified three priorities for improvement.</p></div></div>
+<div class="cards3" style="margin-bottom: 12px"><div style="background: {{panel}}; border-radius: 6px; padding: 18px 18px 20px; color: #111111"><div style="font-size: var(--fs-h3); line-height: 1; margin-bottom: 18px">1</div><div style="font-size: var(--fs-md); font-weight: 500">Unclear service categories</div><div style="margin-top: 6px; font-size: var(--fs-base); line-height: 1.45; color: #555555">Users struggled to tell services apart and find information relevant to their needs.</div></div><div style="background: {{panel}}; border-radius: 6px; padding: 18px 18px 20px; color: #111111"><div style="font-size: var(--fs-h3); line-height: 1; margin-bottom: 18px">2</div><div style="font-size: var(--fs-md); font-weight: 500">Confusing information hierarchy</div><div style="margin-top: 6px; font-size: var(--fs-base); line-height: 1.45; color: #555555">Inconsistent visual cues and content organisation made the site hard to navigate.</div></div><div style="background: {{panel}}; border-radius: 6px; padding: 18px 18px 20px; color: #111111"><div style="font-size: var(--fs-h3); line-height: 1; margin-bottom: 18px">3</div><div style="font-size: var(--fs-md); font-weight: 500">Complicated donation process</div><div style="margin-top: 6px; font-size: var(--fs-base); line-height: 1.45; color: #555555">Too many steps created friction and could stop people completing a donation.</div></div></div>
+<div class="sec2" style="border-top: 1px solid {{rule}}"><div style="color: {{label}}">03 · Sitemap</div><div><p>We reviewed the page hierarchy, simplified the content and set a schedule for promoting annual events.</p><p>Feedback from older adults helped refine the structure, making service categories clearer and information easier to find.</p></div></div>
+<div class="two" style="margin-bottom: 12px"><figure style="margin: 0"><img width="864" height="1371" src="assets/e0f3f7ed2398c5c0788d872237b2f9e4.jpg" alt="Original sitemap with many nested pages" style="display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid {{rule}}"><figcaption style="margin-top: 8px; font-size: var(--fs-sm); color: {{label}}">Before</figcaption></figure>
+<figure style="margin: 0"><img width="920" height="1289" src="assets/db4c384980a94189ff6dea63d61c89aa.jpg" alt="Simplified sitemap with six main sections" style="display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid {{rule}}"><figcaption style="margin-top: 8px; font-size: var(--fs-sm); color: {{label}}">After</figcaption></figure>
+</div>
+<div class="sec2" style="border-top: 1px solid {{rule}}"><div style="color: {{label}}">04 · Website analytics</div><div><p>With five weeks for research, design and development, I reviewed device traffic and the available conversion data to plan our effort and understand how visitors reached the site.</p><p>Desktop brought 69% of visits, so we prioritised the desktop experience while adapting key content and features for mobile.</p></div></div>
+<figure style="margin: 0 0 12px"><img width="996" height="418" src="assets/dbc558433d940103b576639aa9b74674.jpg" alt="Charts: 69% desktop and 31% mobile visits; traffic sources" style="display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid {{rule}}"><figcaption style="margin-top: 8px; font-size: var(--fs-sm); color: {{label}}">Source: Similarweb</figcaption></figure>
+<div class="sec2" style="border-top: 1px solid {{rule}}"><div style="color: {{label}}">05 · Personas</div><div><p>Drawing on a team member’s connections with older relatives in Taichung, we developed three personas to explore different motivations and service needs.</p></div></div>
+<div class="cards3" style="margin-bottom: 12px"><div style="background: {{panel}}; border-radius: 6px; padding: 18px 18px 20px; color: #111111"><div style="font-size: var(--fs-md); font-weight: 500">Older adults seeking connection</div><div style="margin-top: 6px; font-size: var(--fs-base); line-height: 1.45; color: #555555">Looking for companionship and chances to take part in community activities.</div></div><div style="background: {{panel}}; border-radius: 6px; padding: 18px 18px 20px; color: #111111"><div style="font-size: var(--fs-md); font-weight: 500">Middle-aged caregivers seeking support</div><div style="margin-top: 6px; font-size: var(--fs-base); line-height: 1.45; color: #555555">Looking for care services and resources. Overwhelming information and an outdated site made them doubt the foundation was still active.</div></div><div style="background: {{panel}}; border-radius: 6px; padding: 18px 18px 20px; color: #111111"><div style="font-size: var(--fs-md); font-weight: 500">Mothers seeking ways to contribute</div><div style="margin-top: 6px; font-size: var(--fs-base); line-height: 1.45; color: #555555">Looking for hands-on activities and ways to give. An unclear donation process made it hard to donate with confidence.</div></div></div>
+<div class="sec2" style="border-top: 1px solid {{rule}}"><div style="color: {{label}}">06 · Visual concept</div><div><p>Inspired by Henri Matisse’s <em>The Dance</em>, the visual identity celebrates movement, joy and human connection. Its shared rhythm reflects the foundation’s commitment to bringing people together, and challenges conventional ideas of what a charity looks like.</p></div></div>
+<figure style="margin: 0 0 12px"><img width="996" height="669" src="assets/8343ab0be534517e5d5c14cb42780b07.jpg" alt="Illustration of older adults dancing in a circle" style="display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid {{rule}}"></figure>
+<div class="two" style="margin-bottom: 12px"><figure style="margin: 0"><img width="996" height="418" src="assets/54cbb6325a03aa45d37b41c798f36daa.jpg" alt="Colour palette: blue-green, golden yellow, deep purple, coral" style="display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid {{rule}}"><figcaption style="margin-top: 8px; font-size: var(--fs-sm); color: {{label}}">Trust, hope, dignity and vitality</figcaption></figure>
+<figure style="margin: 0"><img width="996" height="418" src="assets/148f5d997f1c96a1fd7f16948cb8e217.jpg" alt="Type specimen: Noto Sans and Noto Serif JP" style="display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid {{rule}}"><figcaption style="margin-top: 8px; font-size: var(--fs-sm); color: {{label}}">Noto Sans for body text, Noto Serif JP for large headings</figcaption></figure>
+</div>
+<div class="sec2" style="border-top: 1px solid {{rule}}"><div style="color: {{label}}">07 · Design exploration</div><div><p>To align the team, we explored two design concepts and held an internal vote. My concept was preferred 4–2.</p><p>After further discussion and feedback from our professors, we combined its clearer information structure with the expressive visual style of designer Gunana’s concept. That became the foundation for the final design.</p></div></div>
+<div class="sec2" style="border-top: 1px solid {{rule}}"><div style="color: {{label}}">08 · Navigation</div><div><p>Six clear top-level sections replace the crowded menu, with a short dropdown under services.</p></div></div>
+<figure style="margin: 0 0 12px"><img width="996" height="335" src="assets/6668c11e5c694e29ad44c7713d6bedbf.jpg" alt="Original navigation with long dropdown menus" style="display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid {{rule}}"><figcaption style="margin-top: 8px; font-size: var(--fs-sm); color: {{label}}">Before</figcaption></figure>
+<figure style="margin: 0 0 12px"><img width="996" height="215" src="assets/780de4d6c4975396022160c5bf0a64bf.jpg" alt="New navigation with six sections" style="display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid {{rule}}"><figcaption style="margin-top: 8px; font-size: var(--fs-sm); color: {{label}}">After</figcaption></figure>
+<div class="sec2" style="border-top: 1px solid {{rule}}"><div style="color: {{label}}">09 · Content organisation</div><div><p>A card-based layout groups events and projects into clear, scannable categories. Time indicators show how long fundraising campaigns and donation drives run, so people can see what is relevant now.</p><p>Category tags let visitors filter content without going back to the main navigation, and a standard 4:3 image ratio keeps cards consistent across social media and mobile.</p></div></div>
+<figure style="margin: 0 0 12px"><img width="996" height="840" src="assets/d61ad20785d44a54c9fa9e911e0bb0c6.jpg" alt="Card layout specifications" style="display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid {{rule}}"></figure>
+<div class="sec2" style="border-top: 1px solid {{rule}}"><div style="color: {{label}}">10 · Donation process</div><div><p>The original donation page used a third-party platform with a complex flow. Visual step indicators and a consistent form layout now show donors where they are, so they can finish with confidence.</p></div></div>
+<figure style="margin: 0 0 12px"><img width="996" height="1182" src="assets/7023fd873d8e27ecebe6093d8e3dbe38.jpg" alt="Donation flow before and after" style="display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid {{rule}}"><figcaption style="margin-top: 8px; font-size: var(--fs-sm); color: {{label}}">Top: before · Bottom: after</figcaption></figure>
+<div class="sec2" style="border-top: 1px solid {{rule}}"><div style="color: {{label}}">11 · How it was built</div><div><p>We built a responsive front end in Vue.js and Tailwind CSS, kept it on GitHub and planned the work in Notion. Subtle Tailwind effects, such as a lighting effect on donations, a carousel and a newsletter sign-up, give clear feedback as people interact.</p></div></div>
+<figure style="margin: 0 0 12px"><img width="996" height="559" src="assets/9738bbc469a4ce4e5ce565689f953ceb.jpg" alt="Event poster for new immigrant families in the new visual identity" style="display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid {{rule}}"><figcaption style="margin-top: 8px; font-size: var(--fs-sm); color: {{label}}">The identity carried into event posters</figcaption></figure>
+<div class="sec2" style="border-top: 1px solid {{rule}}"><div style="color: {{label}}">12 · Did it work?</div><div><p>We tested the new site with the team and with our own families, older relatives included, so it was tried by people of every age group and not only by those who built it.</p></div></div>
+<div class="sec2" style="border-top: 1px solid {{rule}}"><div style="color: {{label}}">13 · What I’d do differently</div><div><p>Our testers were people close to us, not the foundation’s own visitors, and five weeks left little room for more rounds. Next time I would test with people who actually use its services, and compare the old and new site on the same tasks.</p></div></div>
+</div>
+</sc-if>
+<sc-if value="{{v1}}" hint-placeholder-val="{{ false }}">
+<div>
+<p class="eyebrow" style="margin: 0 0 10px; color: {{label}}">Internship, Apex Tool Group · Packaging department, 2021</p>
+<h1 id="case-title" style="margin: 0; font-family: 'Inter Tight', system-ui, sans-serif; font-size: var(--fs-h1); font-weight: 500; line-height: 1.05; letter-spacing: -0.025em">Production Line Research</h1>
+<p style="margin: 12px 0 0; max-width: 40em; font-size: var(--fs-md); line-height: 1.5; color: {{dim}}">Two months on a packing line: observing the work, measuring the stations and testing heights with workers.</p>
+<div class="meta" style="margin: 32px 0 24px; border-top: 1px solid {{rule}}; border-bottom: 1px solid {{rule}}"><div><div style="color: {{label}}">Role</div><div>Workplace observation, user research, ergonomic testing, recommendations</div></div><div><div style="color: {{label}}">Context</div><div>Two-month internship, Apex Tool Group</div></div><div><div style="color: {{label}}">Report</div><div>August 2021</div></div><div><div style="color: {{label}}">Tools</div><div>Keynote, iPad Pro LiDAR scanner</div></div></div>
+<figure style="margin: 0 0 12px"><img width="996" height="559" src="assets/faabb519434d699689466a15031a97be.jpg" alt="Instruction boards at the work desk and production line" style="display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid {{rule}}"></figure>
+<p style="margin: 32px 0 8px; max-width: 40em; font-size: var(--fs-lead); line-height: 1.55">During my internship I observed the packing line, adjusted the measurements and tested heights with workers to find the middle ground: one working height that suits both men and women and eases strain from poor posture. I also proposed changes to tool access and work instructions.</p>
+<div class="sec2" style="border-top: 1px solid {{rule}}"><div style="color: {{label}}">01 · Research method</div><div><p><strong style="font-weight: 500">Ergonomic reference:</strong> BIFMA G1-2013, ergonomics guidelines for furniture.</p><p><strong style="font-weight: 500">Measurement:</strong> iPad Pro with a LiDAR scanner.</p><p><strong style="font-weight: 500">Testing:</strong> two 30-minute sessions per participant, 60 minutes in total.</p></div></div>
+<div class="sec2" style="border-top: 1px solid {{rule}}"><div style="color: {{label}}">02 · What I found, and what I proposed</div><div><p>Eight changes, each from something I saw on the line.</p></div></div>
+<div style="margin-bottom: 12px"><div class="fix" style="color: {{label}}; padding: 10px 0; border-bottom: 1px solid {{rule}}"><div>Area</div><div>Now</div><div>Proposed</div></div><div class="fix" style="padding: 16px 0; border-bottom: 1px solid {{rule}}"><div style="font-weight: 500">Work instructions</div><div style="color: {{dim}}">Product, box, label and barcode instructions are given verbally, with no written reference at the station.</div><div>Illustrated instructions or reference guides at each station, listing the packaging, label and barcode for each product.</div></div><div class="fix" style="padding: 16px 0; border-bottom: 1px solid {{rule}}"><div style="font-weight: 500">Empty containers</div><div style="color: {{dim}}">No set storage place, so containers end up anywhere in the work area.</div><div>Marked permanent storage and temporary holding areas.</div></div><div class="fix" style="padding: 16px 0; border-bottom: 1px solid {{rule}}"><div style="font-weight: 500">Workstation height</div><div style="color: {{dim}}">One fixed table height; taller workers bend their necks and backs.</div><div>Height-adjustable tables, with ranges set through ergonomic assessment and testing.</div></div><div class="fix" style="padding: 16px 0; border-bottom: 1px solid {{rule}}"><div style="font-weight: 500">Fan maintenance</div><div style="color: {{dim}}">Fans cleaned every 6–12 months; dust builds up.</div><div>Clean every two months to keep the air moving.</div></div><div class="fix" style="padding: 16px 0; border-bottom: 1px solid {{rule}}"><div style="font-weight: 500">Lighting</div><div style="color: {{dim}}">Lights sit below the fans, blocking airflow, and cause glare.</div><div>Raise and reposition the lights to improve airflow and cut glare.</div></div><div class="fix" style="padding: 16px 0; border-bottom: 1px solid {{rule}}"><div style="font-weight: 500">Tools on the desk</div><div style="color: {{dim}}">Hammer, tape, dispenser and other items crowd the work surface.</div><div>Keep only tape and a hammer; return everything else to storage.</div></div><div class="fix" style="padding: 16px 0; border-bottom: 1px solid {{rule}}"><div style="font-weight: 500">Hammer access</div><div style="color: {{dim}}">Extra hammers have to be fetched from the line.</div><div>One hammer per station, with access points that avoid crossing paths.</div></div><div class="fix" style="padding: 16px 0; border-bottom: 1px solid {{rule}}"><div style="font-weight: 500">Tool management</div><div style="color: {{dim}}">Each toolbox has a custodian, but return procedures aren’t followed.</div><div>Clear procedures and an end-of-shift checklist, verified by custodians.</div></div></div>
+<div class="two" style="margin-bottom: 12px"><figure style="margin: 0"><img width="996" height="559" src="assets/0e6ca111a82dd005a6857f085b549b1d.jpg" alt="Floor plan showing where empty containers go" style="display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid {{rule}}"><figcaption style="margin-top: 8px; font-size: var(--fs-sm); color: {{label}}">Proposed container areas, in blue</figcaption></figure>
+<figure style="margin: 0"><img width="996" height="559" src="assets/819b29ffe728b1dc7ad7d67d5320713b.jpg" alt="Toolbox under a packing table" style="display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid {{rule}}"><figcaption style="margin-top: 8px; font-size: var(--fs-sm); color: {{label}}">Toolbox status</figcaption></figure>
+</div>
+<div class="sec2" style="border-top: 1px solid {{rule}}"><div style="color: {{label}}">03 · Testing table height</div><div><p>I tested three workers of different heights. Each did two 30-minute sessions, one at the current 83 cm table and one at a raised surface close to the height BIFMA G1 suggests for their build, so I could count how many pieces they packed and ask how each setting felt for posture and comfort.</p></div></div>
+<div class="ttwrap" style="--rule: {{rule}}; --lab: {{label}}"><table class="ttable"><thead><tr><th scope="col"><span class="vh">Measure</span></th><th scope="col">Tester 01</th><th scope="col">Tester 02</th><th scope="col">Tester 03</th></tr></thead><tbody><tr><th scope="row">Body height</th><td>153 cm</td><td>167 cm</td><td>177 cm</td></tr><tr class="tgrp"><th colspan="4" scope="rowgroup">Table height</th></tr><tr><th scope="row">Recommended by BIFMA G1</th><td>103 cm</td><td>106 cm</td><td>115 cm</td></tr><tr><th scope="row">Raised table, used in the test</th><td>98 cm</td><td>106 cm</td><td>115 cm</td></tr><tr><th scope="row">Current table</th><td>83 cm</td><td>83 cm</td><td>83 cm</td></tr><tr class="tgrp"><th colspan="4" scope="rowgroup">Pieces packed in 30 minutes</th></tr><tr><th scope="row">At the raised table</th><td>152</td><td>104</td><td>117</td></tr><tr><th scope="row">At the current table</th><td>158</td><td>80</td><td>99</td></tr><tr class="tkey"><th scope="row">Change at the raised table</th><td>−4%</td><td>+30%</td><td>+18%</td></tr></tbody></table></div>
+<div class="tq"><figure><blockquote>“The ergonomic height is a bit high, but the original is too low. Somewhere in between would be easier, and less sore after a long shift.”</blockquote><figcaption>Tester 01 · 153 cm</figcaption></figure><figure><blockquote>“The original height gives me a sore neck and shoulders, and I slow down over a long shift. Changing the height made me faster.”</blockquote><figcaption>Tester 02 · 167 cm</figcaption></figure><figure><blockquote>“The original table is really low. I bend over and hunch every time, and it wears me out. Raised, I can keep a better pace over a long shift.”</blockquote><figcaption>Tester 03 · 177 cm</figcaption></figure></div>
+<div class="sec2"><div style="color: {{label}}"></div><div><p>The two taller testers packed 30% and 18% more at the raised table. The shortest packed about the same (4% fewer) and found it a little high. Together that pointed to height-adjustable tables, with a middle height as the shared default.</p></div></div>
+<figure style="margin: 0 0 12px"><img width="980" height="580" src="assets/66797dcdc2ddcf3a3b81f78d443dbc97.jpg" alt="LiDAR measurements: the 115 cm reference height for Tester 03 beside the current 83 cm table" style="display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid {{rule}}"><figcaption style="margin-top: 8px; font-size: var(--fs-sm); color: {{label}}">Measuring with the iPad LiDAR scanner: 115 cm for Tester 03, against the 83 cm table</figcaption></figure>
+<div class="sec2" style="border-top: 1px solid {{rule}}"><div style="color: {{label}}">04 · What it taught me</div><div><p>Two months at Apex Tool Group showed me hand-tool manufacturing from the production line to packing and shipping, and the precision and coordination behind everyday tools.</p><p>Working alongside production teams reinforced how much it matters to understand workers’ own view of their work. That is what shaped my research into ergonomics and the working environment.</p></div></div>
+<div class="sec2" style="border-top: 1px solid {{rule}}"><div style="color: {{label}}">05 · What happened next</div><div><p>The team adopted the changes for keeping work areas tidy, orderly and clean. For table height, rather than replacing the tables, they started placing workers of different heights at tables of different heights.</p><p>It isn’t perfect, but complaints about aches and soreness dropped by roughly 50–60%.</p></div></div>
+</div>
+</sc-if>
+<sc-if value="{{v2}}" hint-placeholder-val="{{ false }}">
+<div>
+<p class="eyebrow" style="margin: 0 0 10px; color: {{label}}">Graduation project · Mobile app · Ages 16–25</p>
+<h1 id="case-title" style="margin: 0; font-family: 'Inter Tight', system-ui, sans-serif; font-size: var(--fs-h1); font-weight: 500; line-height: 1.05; letter-spacing: -0.025em">GoAhead</h1>
+<p style="margin: 12px 0 0; max-width: 40em; font-size: var(--fs-md); line-height: 1.5; color: {{dim}}">Planning tools that help Gen Z keep study, work and life apart.</p>
+<div class="meta" style="margin: 32px 0 24px; border-top: 1px solid {{rule}}; border-bottom: 1px solid {{rule}}"><div><div style="color: {{label}}">For</div><div>Students and young professionals, 16–25</div></div><div><div style="color: {{label}}">Role</div><div>UI/UX</div></div><div><div style="color: {{label}}">Team</div><div>3 people</div></div><div><div style="color: {{label}}">Built with</div><div>Figma, Android Studio, Java</div></div></div>
+<figure style="margin: 0 0 12px"><img width="996" height="559" src="assets/e1a9748eb6f7664da03b9c5e55ace581.jpg" alt="GoAhead app screens" style="display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid {{rule}}"></figure>
+<p style="margin: 32px 0 8px; max-width: 40em; font-size: var(--fs-lead); line-height: 1.55">For 16–25-year-olds, balancing study, work and personal life is hard. Remote work and online learning blurred the line further, making it harder to manage time and switch off.</p>
+<div class="sec2" style="border-top: 1px solid {{rule}}"><div style="color: {{label}}">01 · The goal</div><div><p>Market research found a common barrier in time-management apps: complex interfaces and steep learning curves that make daily planning feel like extra work.</p><p>GoAhead keeps planning simple. It links long-term ambitions to medium-term milestones and daily tasks, and countdown reminders keep deadlines in view.</p></div></div>
+<div class="sec2" style="border-top: 1px solid {{rule}}"><div style="color: {{label}}">02 · Grounded in three methods</div><div><p>Each principle shaped a feature.</p></div></div>
+<div class="cards3" style="margin-bottom: 12px"><div style="background: {{panel}}; border-radius: 6px; padding: 18px 18px 20px; color: #111111"><div style="font-size: var(--fs-md); font-weight: 500">Parkinson’s Law</div><div style="margin-top: 6px; font-size: var(--fs-base); line-height: 1.45; color: #555555">Work expands to fill the time available. Clear time limits keep tasks focused, which led to the countdown reminders.</div></div><div style="background: {{panel}}; border-radius: 6px; padding: 18px 18px 20px; color: #111111"><div style="font-size: var(--fs-md); font-weight: 500">The Ivy Lee Method</div><div style="margin-top: 6px; font-size: var(--fs-base); line-height: 1.45; color: #555555">Pick up to six tasks for tomorrow, rank them, and do them one at a time. Unfinished tasks carry over.</div></div><div style="background: {{panel}}; border-radius: 6px; padding: 18px 18px 20px; color: #111111"><div style="font-size: var(--fs-md); font-weight: 500">Getting Things Done</div><div style="margin-top: 6px; font-size: var(--fs-base); line-height: 1.45; color: #555555">Capture, clarify, organise, reflect and engage, choosing the next task by context, time, energy and priority.</div></div></div>
+<div class="sec2" style="border-top: 1px solid {{rule}}"><div style="color: {{label}}">03 · Research</div><div><p>We reviewed existing time-management apps for usability gaps, and ran a survey through university student platforms and Facebook groups on visual preferences and feature needs, followed by discussions for context. The survey drew 95 responses.</p></div></div>
+<div class="sec2" style="border-top: 1px solid {{rule}}"><div style="color: {{label}}">04 · Design concept</div><div><p>Progress begins with action. The oval evokes the momentum of time and the arrow stands for direction, encouraging people to stop overthinking and take the first step.</p></div></div>
+<figure style="margin: 0 0 12px"><img width="996" height="559" src="assets/96f2e3646ccaf2e212db9d623cd9df5f.jpg" alt="Typography: Helvetica in light, regular and bold" style="display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid {{rule}}"></figure>
+<div class="sec2" style="border-top: 1px solid {{rule}}"><div style="color: {{label}}">05 · Key screens</div><div><p><strong style="font-weight: 500">Home</strong> gives an overview of today’s tasks, countdowns and progress on long-term goals; <strong style="font-weight: 500">Calendar</strong> shows the next five days; <strong style="font-weight: 500">Profile</strong> holds goals, completion insights and tags.</p><p><strong style="font-weight: 500">Create an event</strong> offers a one-off schedule, a recurring goal, step-by-step progress planning or a countdown.</p></div></div>
+<figure style="margin: 0 0 12px"><img width="996" height="559" src="assets/2548cfa0122d36b1beddb298a26abbe4.jpg" alt="Calendar, home and profile screens" style="display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid {{rule}}"><figcaption style="margin-top: 8px; font-size: var(--fs-sm); color: {{label}}">Calendar · Home · Profile</figcaption></figure>
+<figure style="margin: 0 0 12px"><img width="996" height="559" src="assets/9942471060dc52d42164921d3482c4e7.jpg" alt="Long-term goal, create event and countdown screens" style="display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid {{rule}}"><figcaption style="margin-top: 8px; font-size: var(--fs-sm); color: {{label}}">Long-term goals · Create an event · Countdown</figcaption></figure>
+<figure style="margin: 0 0 12px"><img width="996" height="559" src="assets/eb9be8d671785a0dd047993c401daa14.jpg" alt="Monthly completion analysis screen" style="display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid {{rule}}"><figcaption style="margin-top: 8px; font-size: var(--fs-sm); color: {{label}}">Achievement analysis</figcaption></figure>
+<div class="sec2" style="border-top: 1px solid {{rule}}"><div style="color: {{label}}">06 · Reflection</div><div><p>Balancing design ambitions with technical limits was the main challenge. Even after online courses to build our development skills, limited time and experience meant simplifying several planned features and visual details.</p><p>It taught me to test technical feasibility early, align design and development decisions, and put the most valuable features first.</p></div></div>
+</div>
+</sc-if>
+<sc-if value="{{v3}}" hint-placeholder-val="{{ false }}">
+<div>
+<p class="eyebrow" style="margin: 0 0 10px; color: {{label}}">00 Design Lab × Taiwan Design Research Institute · December 2021</p>
+<h1 id="case-title" style="margin: 0; font-family: 'Inter Tight', system-ui, sans-serif; font-size: var(--fs-h1); font-weight: 500; line-height: 1.05; letter-spacing: -0.025em">Future Oasis</h1>
+<p style="margin: 12px 0 0; max-width: 40em; font-size: var(--fs-md); line-height: 1.5; color: {{dim}}">Writing design stories for social media, then helping turn one into an exhibition.</p>
+<div class="meta" style="margin: 32px 0 24px; border-top: 1px solid {{rule}}; border-bottom: 1px solid {{rule}}"><div><div style="color: {{label}}">Year</div><div>December 2021</div></div><div><div style="color: {{label}}">With</div><div>Taiwan Design Research Institute</div></div><div><div style="color: {{label}}">Role</div><div>Social media editor and exhibition support, 00 Design Lab (internship)</div></div><div><div style="color: {{label}}">Tools</div><div>Illustrator</div></div></div>
+<figure style="margin: 0 0 12px"><img width="996" height="867" src="assets/9c0071848124ca07b25831e61b0149c1.jpg" alt="Visitors at the Future Oasis forum exhibition" style="display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid {{rule}}"></figure>
+<p style="margin: 32px 0 8px; max-width: 40em; font-size: var(--fs-lead); line-height: 1.55">At 00 Design Lab I wrote design stories for social media. When one of our features drew wide attention, the Taiwan Design Research Institute invited our team to design a forum exhibition, and I helped get it built.</p>
+<div class="sec2" style="border-top: 1px solid {{rule}}"><div style="color: {{label}}">01 · My role</div><div><p>I worked on two sides of the same story: writing it for social media, and helping bring it into a physical space.</p></div></div>
+<div class="cards3" style="margin-bottom: 12px"><div style="background: {{panel}}; border-radius: 6px; padding: 18px 18px 20px; color: #111111"><div style="font-size: var(--fs-md); font-weight: 500">Social media editor</div><div style="margin-top: 6px; font-size: var(--fs-base); line-height: 1.45; color: #555555">Like a staff writer: I researched niche international designers, gathered material and wrote my own articles in a Gen Z voice.</div></div><div style="background: {{panel}}; border-radius: 6px; padding: 18px 18px 20px; color: #111111"><div style="font-size: var(--fs-md); font-weight: 500">Vendor liaison</div><div style="margin-top: 6px; font-size: var(--fs-base); line-height: 1.45; color: #555555">One of the team’s contacts with vendors while the exhibition was being prepared.</div></div><div style="background: {{panel}}; border-radius: 6px; padding: 18px 18px 20px; color: #111111"><div style="font-size: var(--fs-md); font-weight: 500">Materials and production</div><div style="margin-top: 6px; font-size: var(--fs-base); line-height: 1.45; color: #555555">Confirmed every material and decoration reached the site, and helped produce parts of the event.</div></div></div>
+<div class="sec2" style="border-top: 1px solid {{rule}}"><div style="color: {{label}}">02 · The feature that started it</div><div><p>One feature highlighted a student-led redesign of Kuo-Kuang Motor Transport’s identity. It sparked so much discussion across design and marketing communities that the company’s public relations team issued an official clarification.</p><div class="stats"><div style="background: {{panel}}; border-radius: 6px; padding: 20px; color: #111111"><div style="font-size: var(--fs-stat); line-height: 1; letter-spacing: -0.01em">270,000</div><div style="margin-top: 8px; font-size: var(--fs-base); line-height: 1.4; color: #555555">people reached</div></div><div style="background: {{panel}}; border-radius: 6px; padding: 20px; color: #111111"><div style="font-size: var(--fs-stat); line-height: 1; letter-spacing: -0.01em">807</div><div style="margin-top: 8px; font-size: var(--fs-base); line-height: 1.4; color: #555555">shares</div></div><div style="background: {{panel}}; border-radius: 6px; padding: 20px; color: #111111"><div style="font-size: var(--fs-stat); line-height: 1; letter-spacing: -0.01em">299</div><div style="margin-top: 8px; font-size: var(--fs-base); line-height: 1.4; color: #555555">comments</div></div></div></div></div>
+<div style="margin-bottom: 12px"><figure style="margin: 0"><div style="background: {{panel}}; border-radius: 6px; padding: 5% 0; display: flex; justify-content: center"><img width="996" height="1087" src="assets/e60da38337f9b5d6c82523163efcecb1.jpg" alt="The Facebook feature on the Kuo-Kuang redesign" style="display: block; width: 58%; height: auto; border-radius: 4px"></div><figcaption style="margin-top: 8px; font-size: var(--fs-sm); color: {{label}}">The feature on 00 Design Lab’s Facebook page</figcaption></figure></div>
+<div class="sec2" style="border-top: 1px solid {{rule}}"><div style="color: {{label}}">03 · The exhibition</div><div><p>The Taiwan Design Research Institute then invited the team to design the exhibition for a forum, taking the conversation off screen.</p></div></div>
+<div class="two" style="margin-bottom: 12px"><figure style="margin: 0"><img width="948" height="1266" src="assets/a96e9c7a767ea8bd52f871a0a791bf47.jpg" alt="Sculpture in blue light and mist" style="display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid {{rule}}"></figure><figure style="margin: 0"><img width="948" height="1265" src="assets/0a484b89957b64b13bfc2a1ba81279d3.jpg" alt="Exhibition table with bottled specimens" style="display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid {{rule}}"></figure></div>
+<div class="sec2" style="border-top: 1px solid {{rule}}"><div style="color: {{label}}">04 · Other writing</div><div><p>A few of the posts I wrote for 00 Design Lab.</p></div></div>
+<div style="margin-bottom: 12px"><figure style="margin: 0"><img width="996" height="542" src="assets/b03b9acbf52c6e01554daff11449ecfc.jpg" alt="Three Facebook posts by 00 Design Lab" style="display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid {{rule}}"><figcaption style="margin-top: 8px; font-size: var(--fs-sm); color: {{label}}">RISO Printing, 99 likes, 13 shares · The Art of Talking Nonsense, 81 likes, 12 shares · Spanish Stadium, 80 likes, 16 shares</figcaption></figure></div>
+</div>
+</sc-if>
+<sc-if value="{{v4}}" hint-placeholder-val="{{ false }}">
+<div>
+<p class="eyebrow" style="margin: 0 0 10px; color: {{label}}">Robinmay, Taipei · 2023–24</p>
+<h1 id="case-title" style="margin: 0; font-family: 'Inter Tight', system-ui, sans-serif; font-size: var(--fs-h1); font-weight: 500; line-height: 1.05; letter-spacing: -0.025em">Brand Marketing</h1>
+<p style="margin: 12px 0 0; max-width: 40em; font-size: var(--fs-md); line-height: 1.5; color: {{dim}}">Running social for a young fashion brand’s new menswear line, and reading the data behind every post.</p>
+<div class="meta" style="margin: 32px 0 24px; border-top: 1px solid {{rule}}; border-bottom: 1px solid {{rule}}"><div><div style="color: {{label}}">Role</div><div>Brand marketing specialist, menswear</div></div><div><div style="color: {{label}}">Focus</div><div>Social, shoots, ads, SEO</div></div><div><div style="color: {{label}}">Timeline</div><div>2023–24</div></div><div><div style="color: {{label}}">Tools</div><div>Photoshop, Figma, OPVIEW, Excel</div></div></div>
+<figure style="margin: 0 0 12px"><img width="996" height="559" src="assets/abb39d70b9436db0e08a62a3dac5ff35.jpg" alt="Campaign photos for a bag collection" style="display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid {{rule}}"></figure>
+<p style="margin: 32px 0 8px; max-width: 40em; font-size: var(--fs-lead); line-height: 1.55">Robinmay was a young brand that started with womenswear and then launched menswear. Menswear was mine: I developed the shoot plan for every weekly drop and campaign with the team, followed the data, ran ads, promoted products and wrote SEO articles.</p>
+<div class="sec2" style="border-top: 1px solid {{rule}}"><div style="color: {{label}}">01 · Results</div><div><div class="stats" style="grid-template-columns: repeat(2, minmax(0, 1fr))"><div style="background: {{panel}}; border-radius: 6px; padding: 20px; color: #111111"><div style="font-size: var(--fs-stat); line-height: 1; letter-spacing: -0.01em">500 → 10k</div><div style="margin-top: 8px; font-size: var(--fs-base); line-height: 1.4; color: #555555">followers on the menswear account I ran, from about 500 to nearly 10,000</div></div><div style="background: {{panel}}; border-radius: 6px; padding: 20px; color: #111111"><div style="font-size: var(--fs-stat); line-height: 1; letter-spacing: -0.01em">+20%</div><div style="margin-top: 8px; font-size: var(--fs-base); line-height: 1.4; color: #555555">organic reach from influencer collaborations</div></div><div style="background: {{panel}}; border-radius: 6px; padding: 20px; color: #111111"><div style="font-size: var(--fs-stat); line-height: 1; letter-spacing: -0.01em">+40%</div><div style="margin-top: 8px; font-size: var(--fs-base); line-height: 1.4; color: #555555">organic interactions, compared with earlier shoots</div></div><div style="background: {{panel}}; border-radius: 6px; padding: 20px; color: #111111"><div style="font-size: var(--fs-stat); line-height: 1; letter-spacing: -0.01em">+12%</div><div style="margin-top: 8px; font-size: var(--fs-base); line-height: 1.4; color: #555555">organic reach after redesigning post keywords</div></div></div></div></div>
+<div class="sec2" style="border-top: 1px solid {{rule}}"><div style="color: {{label}}">02 · Influencer collaborations</div><div><p>Inviting influencers expanded the brand’s audience while keeping existing followers engaged.</p></div></div>
+<figure style="margin: 0 0 12px"><img width="996" height="559" src="assets/7b44f27abbc45f8c590f7836b8a8910c.jpg" alt="Influencer collaboration posts" style="display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid {{rule}}"></figure>
+<div class="sec2" style="border-top: 1px solid {{rule}}"><div style="color: {{label}}">03 · Instagram Story layouts</div><div><p>I planned Story layouts for each activity and built lifestyle photos into the shoot plan, raising average reach by 10% while engagement held steady.</p></div></div>
+<figure style="margin: 0 0 12px"><img width="996" height="559" src="assets/b83d044b98920c6bebeae64541ed18d8.jpg" alt="Instagram Story layouts for new arrivals" style="display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid {{rule}}"></figure>
+<div class="sec2" style="border-top: 1px solid {{rule}}"><div style="color: {{label}}">04 · Content and data</div><div><p><strong style="font-weight: 500">SEO articles:</strong> each month’s new arrivals went into themed styling articles written with SEO tools.</p><p><strong style="font-weight: 500">Post templates:</strong> standard Facebook event and launch templates lifted organic clicks 5–8% within 24 hours, compared with text-only posts.</p><p><strong style="font-weight: 500">Keywords:</strong> using OPVIEW, I found the hashtags with the highest recent reach and applied them to post titles.</p><p><strong style="font-weight: 500">Ads and promotion:</strong> I ran paid ads and product promotions alongside the organic posts.</p><p><strong style="font-weight: 500">Partnerships:</strong> using OPVIEW audience data, I proposed cross-industry collaboration models and reviewed past brand partnerships with the team.</p><p><strong style="font-weight: 500">Monthly reports:</strong> I analysed organic and paid reach, follower behaviour and competitors’ content to decide what to keep watching and what to try next.</p></div></div>
+</div>
+</sc-if>
+<button type="button" class="nextp" onClick="{{goNext}}" style="display: block; width: 100%; margin-top: 56px; padding: 28px 0 8px; border: none; border-top: 1px solid {{rule}}; background: none; text-align: left; color: {{fg}}; cursor: pointer"><span style="display: block; color: {{label}}">Next project ↓</span><span class="nt" style="display: block; margin-top: 8px; font-family: 'Inter Tight', system-ui, sans-serif; font-size: var(--fs-h2); font-weight: 500; line-height: 1.15; letter-spacing: -0.02em">{{nextName}}</span></button>
+</article>
+</div></div>
+</sc-if>
+<sc-if value="{{isAbout}}" hint-placeholder-val="{{ false }}">
+<div style="max-width: 1320px; margin: 0 auto; padding: 32px 12px 0; box-sizing: border-box">
+<div class="about">
+<div style="background: {{panel}}; border-radius: 6px; padding: 10%"><div data-picture-slot="" style="width: 100%; aspect-ratio: 4 / 5; background: {{slot}}; display: flex; align-items: center; justify-content: center; font-size: var(--fs-sm); color: #555555">Your photo</div></div>
+<div>
+<p style="margin: 0; font-size: var(--fs-h2); line-height: 1.25">I’m Zack. I studied Information Management, spent a year in brand marketing, and now live in Melbourne.</p>
+<p style="margin: 20px 0 0; font-size: var(--fs-lead); line-height: 1.5; color: {{dim}}">I enjoy the moment when research shows where people get stuck, because that is where I can help. I talk to users and my team early, share rough ideas and ask a lot of questions. Then I sketch, test and, when I can, build the fix myself in Vue.js and Tailwind CSS.</p>
+</div>
+</div>
+<div style="margin-top: 48px; border-bottom: 1px solid {{rule}}">
+<div class="kv" style="border-top: 1px solid {{rule}}"><div style="color: {{label}}">Experience</div><div style="display: flex; flex-direction: column; gap: 6px"><span>Brand marketing specialist · Rabinmay, Taipei · 2023–24</span><span>Intern, production line research · Apex Tool Group · 2021</span><span>Customer-facing retail and hospitality · Taipei, Melbourne · 2021–now</span></div></div>
+<div class="kv" style="border-top: 1px solid {{rule}}"><div style="color: {{label}}">Education</div><div style="display: flex; flex-direction: column; gap: 6px"><span>Bachelor’s in Information Management · Ling Tung University, Taichung · 2023</span></div></div>
+<div class="kv" style="border-top: 1px solid {{rule}}"><div style="color: {{label}}">Recognition</div><div style="display: flex; flex-direction: column; gap: 6px"><span>Future Oasis: social feature reached 270,000 people; exhibition for a Taiwan Design Research Institute forum · 2021</span></div></div>
+<div class="kv" style="border-top: 1px solid {{rule}}"><div style="color: {{label}}">Tools</div><div style="display: flex; flex-direction: column; gap: 6px"><span>Figma · Vue.js · Tailwind CSS · GitHub · Notion · Android Studio · Photoshop · Illustrator</span></div></div>
+<div class="kv" style="border-top: 1px solid {{rule}}"><div style="color: {{label}}">Languages</div><div style="display: flex; flex-direction: column; gap: 6px"><span>Mandarin (native) · English (B2)</span></div></div>
+</div>
+
+</div>
+</sc-if></main>
+<footer style="max-width: calc(1296px + 2 * var(--gx)); margin: clamp(96px, 12vw, 136px) auto 0; padding: 0 var(--gx) 64px; box-sizing: border-box">
+<div style="border-top: 1px solid {{rule}}; padding-top: 56px">
+<div class="foot">
+<div><h3 style="color: {{label}}">Zack Su</h3><p>{{footRole}}</p></div>
+<div><h3 style="color: {{label}}">Location</h3><p>Melbourne, Australia</p></div>
+<div><h3 style="color: {{label}}">Contact</h3><a href="mailto:ben070411@gmail.com">ben070411@gmail.com</a></div>
+<div><h3 style="color: {{label}}">Elsewhere</h3><a href="https://www.linkedin.com/in/zack-su-642077183/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+</div>
+<p style="max-width: 46em; margin: 72px 0 0; font-size: var(--fs-sm); line-height: 1.6; color: {{dim}}">I acknowledge the Traditional Owners of the land where I live and work, the peoples of the Kulin Nation, and pay my respects to Elders past and present.</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; margin-top: 40px; font-size: var(--fs-sm); color: {{dim}}"><span>© 2026 Zack Su. All rights reserved.</span><a href="#top" onClick="{{goTop}}" style="padding: 4px 0; color: {{fg}}">Back to top ↑</a></div>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["Dark","Light"],"default":"Light"},"audience":{"editor":"enum","options":["Jobs","Study"],"default":"Study"},"page":{"editor":"enum","options":["Work","Project","About"],"default":"Work"},"$preview":{"width":1440,"height":5300}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      sel: 2, hov: -1, exp: -1, view: null, copied: false, menu: false, cdOpen: { 2: true }
+    };
+  }
+  renderVals() {
+    const light = (this.props.theme ?? 'Light') === 'Light';
+    const fg = light ? '#111111' : '#FFFFFF';
+    const dim = light ? '#6E6E6E' : '#A3A3A3';
+    const tags = [[0, 1, 2], [0], [1, 0], [4, 3], [3]];
+    const { sel, hov, exp } = this.state;
+    const page = this.props.page ?? 'Work';
+    const view = this.state.view || (page === 'About' ? 'about' : page === 'Project' ? 'project' : 'work');
+    const names = ['Catholic Foundation', 'Production Line Research', 'GoAhead', 'Future Oasis', 'Brand Marketing'];
+    const seq = [2, 0, 3, 4, 1];
+    const toTop = () => { try { window.scrollTo(0, 0); } catch (x) {} };
+    const jobs = (this.props.audience ?? 'Study') === 'Jobs';
+    const lag = this.state.back ? 0 : 150;
+    const heroText = jobs ? 'I work across brand marketing and UX, based in Melbourne. I find where people get stuck and what makes them act, from research to the finished post or screen.' : 'I studied Information Management, then worked in brand marketing. Both taught me that systems only work when they fit how people behave. I\u2019m now applying for information-focused master\u2019s programmes.';
+    const focus = hov >= 0 ? hov : sel;
+    const v = {};
+    for (let i = 0; i < 5; i++) {
+      const lit = i === sel || i === hov;
+      v['p' + i] = {
+        show: exp < 0 || tags[i].includes(exp),
+        color: lit ? fg : dim,
+        pressed: i === sel ? 'true' : 'false',
+        ring: i === sel ? (light ? '#111111' : '#FF5A36') : 'transparent',
+        pick: () => { toTop(); this.setState({ sel: i, view: 'project', menu: false }); },
+        enter: () => this.setState({ hov: i })
+      };
+      v['v' + i] = view === 'project' && i === sel;
+    }
+    for (let j = 0; j < 5; j++) {
+      const on = exp === j || tags[focus].includes(j);
+      v['e' + j] = {
+        color: on ? fg : dim,
+        pressed: exp === j ? 'true' : 'false',
+        pick: () => {
+          const next = exp === j ? -1 : j;
+          const keep = next < 0 || tags[sel].includes(next);
+          const first = tags.findIndex((t) => t.includes(next));
+          this.setState({ exp: next, sel: keep ? sel : first, view: 'work' });
+        }
+      };
+    }
+    const cdo = this.state.cdOpen || {};
+    let scrollOpen = false;
+    try { scrollOpen = CSS.supports('animation-timeline: view()') && !matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (x) {}
+    for (let i = 0; i < 5; i++) {
+      const play = () => {
+        const st = this.state.cdOpen || {};
+        let rm = false;
+        try { rm = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (x) {}
+        clearTimeout(this._cdT);
+        const show = () => { clearTimeout(this._closeT); this.setState({ sel: i, view: 'project', closing: false }); try { document.getElementById('msheet').scrollTop = 0; } catch (x) {} };
+        let auto = false;
+        try { auto = CSS.supports('animation-timeline: view()'); } catch (x) {}
+        if (st[i] || rm || auto) { this.setState({ cdOpen: Object.assign({}, st, { [i]: true }) }); show(); return; }
+        this.setState({ cdOpen: Object.assign({}, st, { [i]: true }) });
+        this._cdT = setTimeout(show, 950);
+      };
+      v['c' + i] = {
+        open: cdo[i] ? 'true' : 'false',
+        hint: scrollOpen ? 'Scroll to open · click to read the project' : (cdo[i] ? 'Click the case to read the project' : 'Click the case to open the project'),
+        toggle: play
+      };
+      v['p' + i].pick = play;
+      v['p' + i].spin = () => {
+        let rm = false;
+        try { rm = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (x) {}
+        let sq = null;
+        try { sq = document.querySelector('.seq'); } catch (x) {}
+        if (this._glideRaf) { try { cancelAnimationFrame(this._glideRaf); } catch (x) {} this._glideRaf = 0; }
+        clearTimeout(this._glideT); clearTimeout(this._glideF);
+        if (this._glideOff) this._glideOff();
+        if (rm || !sq || !sq.offsetHeight) { play(); return; }
+        sq.removeAttribute('data-hold'); sq.removeAttribute('data-fade');
+        const k = seq.indexOf(i);
+        const at = k < 4 ? k * 0.2 + 0.06 : 0.9;
+        const top = sq.getBoundingClientRect().top + window.scrollY;
+        const span = Math.max(0, sq.offsetHeight - window.innerHeight);
+        const y0 = window.scrollY;
+        const dy = Math.round(top + at * span) - y0;
+        const evs = ['wheel', 'touchmove', 'keydown'];
+        const off = () => { evs.forEach((n) => window.removeEventListener(n, quit)); this._glideOff = null; };
+        const quit = () => { clearTimeout(this._glideT); off(); };
+        const later = (ms) => {
+          evs.forEach((n) => window.addEventListener(n, quit, { passive: true }));
+          this._glideOff = off;
+          this._glideT = setTimeout(() => { off(); if (this.state.view !== 'project') play(); }, ms);
+        };
+        if (Math.abs(dy) < 8) { later(400); return; }
+        sq.setAttribute('data-fade', '');
+        this._glideF = setTimeout(() => { sq.setAttribute('data-hold', String(k)); sq.removeAttribute('data-fade'); }, 420);
+        const dur = Math.min(3400, Math.max(1600, 1300 + Math.abs(dy) * 0.7));
+        const ease = (t) => (1 - Math.cos(Math.PI * t)) / 2;
+        let t0 = 0;
+        const step = (now) => {
+          if (!t0) t0 = now;
+          const t = Math.min(1, (now - t0) / dur);
+          try { window.scrollTo({ top: y0 + dy * ease(t), behavior: 'instant' }); } catch (x) { window.scrollTo(0, y0 + dy * ease(t)); }
+          if (t < 1) { this._glideRaf = requestAnimationFrame(step); return; }
+          this._glideRaf = 0;
+          clearTimeout(this._glideF);
+          sq.removeAttribute('data-fade'); sq.removeAttribute('data-hold');
+          later(400);
+        };
+        this._glideRaf = requestAnimationFrame(step);
+      };
+      v['s' + i] = {
+        pulled: this.state.pull === i ? 'true' : 'false',
+        pick: () => {
+          let rm = false;
+          try { rm = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (x) {}
+          clearTimeout(this._cdT);
+          this.setState({ pull: i });
+          this._cdT = setTimeout(() => { clearTimeout(this._closeT); this.setState({ sel: i, view: 'project', closing: false }); try { document.getElementById('msheet').scrollTop = 0; } catch (x) {} }, rm ? 0 : 450);
+        }
+      };
+    }
+    return Object.assign(v, {
+      bg: light ? '#FFFFFF' : '#1E1E1E',
+      fg, dim,
+      label: light ? '#6E6E6E' : '#8E8E8E',
+      panel: light ? '#F4F4F2' : '#ECECEC',
+      slot: light ? '#E4E4E0' : '#D8D8D8',
+      filtered: exp >= 0,
+      isWork: view === 'work' || view === 'project',
+      isAbout: view === 'about',
+      isProject: view === 'project',
+      goTop: () => { this.setState({ view: 'work', exp: -1, back: true }); try { window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } catch (x) {} },
+      card: light ? '#EDEDED' : '#2A2A2A',
+      veil: light ? 'linear-gradient(180deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.3) 42%, rgba(255, 255, 255, 0.3) 58%, rgba(255, 255, 255, 0.86) 100%)' : 'linear-gradient(180deg, rgba(24, 24, 24, 0.82) 0%, rgba(24, 24, 24, 0.3) 42%, rgba(24, 24, 24, 0.3) 58%, rgba(24, 24, 24, 0.86) 100%)',
+      soft: light ? '#8A8A8A' : '#8E8E8E',
+      navbg: light ? 'rgba(255, 255, 255, 0.92)' : 'rgba(30, 30, 30, 0.92)',
+      goWork: () => {
+        clearTimeout(this._cdT); clearTimeout(this._glideT); if (this._glideOff) this._glideOff();
+        if (this.state.closing) return;
+        let rm = false;
+        try { rm = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (x) {}
+        const done = () => this.setState({ view: 'work', closing: false, pull: -1, cdOpen: Object.assign({}, this.state.cdOpen, { [this.state.sel]: false }) });
+        if (rm || this.state.view !== 'project') { done(); return; }
+        this.setState({ closing: true });
+        clearTimeout(this._closeT); this._closeT = setTimeout(done, 420);
+      },
+      mClosing: this.state.closing ? 'true' : 'false',
+      goNext: () => { const nx = seq[(seq.indexOf(sel) + 1) % 5]; this.setState({ sel: nx, view: 'project', cdOpen: Object.assign({}, this.state.cdOpen, { [sel]: false, [nx]: true }) }); try { document.getElementById('msheet').scrollTop = 0; } catch (x) {} },
+      selImg: {0:"assets/a89f0a21231a1bbc50d045b719d5022c.jpg", 1:"assets/0eb52f57a77cdb5bd1651aa1be8ff9f9.jpg", 2:"assets/e1a9748eb6f7664da03b9c5e55ace581.jpg", 3:"assets/9c0071848124ca07b25831e61b0149c1.jpg", 4:"assets/1ec80433ec6ae6f6bfeb6599b0a7f7b5.jpg"}[sel],
+      selName: names[sel],
+      nextName: names[seq[(seq.indexOf(sel) + 1) % 5]],
+      caseCount: '0' + (seq.indexOf(sel) + 1) + ' / 05',
+      aboutColor: view === 'about' ? fg : dim,
+      workColor: view === 'about' ? dim : fg,
+      aboutPressed: view === 'about' ? 'true' : 'false',
+      goHome: () => { toTop(); this.setState({ view: 'work', exp: -1, menu: false, back: true }); },
+      navOpen: this.state.menu ? 'true' : 'false',
+      navLabel: this.state.menu ? 'Close menu' : 'Open menu',
+      navNow: this.state.menu ? (light ? 'rgba(255, 255, 255, 0.62)' : 'rgba(30, 30, 30, 0.62)') : (light ? 'rgba(255, 255, 255, 0.92)' : 'rgba(30, 30, 30, 0.92)'),
+      scrimBg: light ? 'rgba(255, 255, 255, 0.38)' : 'rgba(20, 20, 20, 0.4)',
+      toggleNav: () => this.setState({ menu: !this.state.menu }),
+      goAbout: () => { toTop(); this.setState({ view: 'about', menu: false }); },
+      status: jobs ? 'Open to brand marketing and UX roles' : 'Applying for master\u2019s programmes',
+      heroSoft: heroText,
+      heroWords: ['Hello,', 'I\u2019m', 'Zack.'].map((t, i) => ({ t, c: fg, d: (lag + i * 70) + 'ms' }))
+        .concat(heroText.split(' ').map((t, i) => ({ t, c: light ? '#8A8A8A' : '#8E8E8E', d: (lag + 320 + i * 26) + 'ms' }))),
+      showCta: jobs,
+      sideTop: jobs ? '72px' : 'clamp(96px, 13vw, 184px)',
+      ctaLead: jobs ? 'Open to brand marketing and UX roles.' : 'Applying for master\u2019s programmes.',
+      ctaSoft: jobs ? 'Let\u2019s talk about where people get stuck in your product.' : 'Happy to talk through any of these projects in more detail.',
+      footRole: jobs ? 'Brand marketing and UX' : 'Information Management graduate',
+      live: light ? '#1F8A5B' : '#3DDC84',
+      rule: light ? '#DCDCD8' : '#3A3A3A',
+      mailText: this.state.copied ? 'Email copied ✓' : 'Copy my email',
+      mailColor: this.state.copied ? fg : dim,
+      copiedMsg: this.state.copied ? 'Email address copied' : '',
+      copyMail: () => {
+        try { navigator.clipboard.writeText('ben070411@gmail.com').catch(() => {}); } catch (e) {}
+        this.setState({ copied: true });
+        clearTimeout(this._copyTimer);
+        this._copyTimer = setTimeout(() => this.setState({ copied: false }), 1600);
+      },
+      reset: () => this.setState({ exp: -1 }),
+      leave: () => this.setState({ hov: -1 })
+    });
+  }
+}
+</script>
+</body>
+</html>

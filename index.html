@@ -74,7 +74,7 @@ button{font:inherit;color:inherit}
 .prail{position:absolute;left:0;top:var(--pad);bottom:calc(var(--pad) + 28px);z-index:1;width:var(--sw);background:linear-gradient(90deg,#0C0C0E,#1E1E22 55%,#131316);box-shadow:inset -1px 0 0 rgba(255,255,255,.06)}
 .reader{position:absolute;left:0;right:0;top:calc(var(--pad) - 6px);height:calc(var(--D) + 12px);z-index:3;pointer-events:none;animation:pl-read linear both;animation-timeline:--seq;animation-range:contain 0% contain 100%}.cplate{position:absolute;left:calc(var(--sw) - 3px);width:calc(var(--dl) - var(--sw) + var(--D) * .5 + 3px);top:50%;height:calc(var(--D) * .76);transform:translateY(-50%);border-radius:2px 0 0 2px;background:repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 1px,rgba(0,0,0,.035) 1px 2px),linear-gradient(180deg,#D3D5D7,#B3B6B9 50%,#9DA0A4);box-shadow:0 3px 8px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.7)}.cplate::before{content:"";position:absolute;left:14%;bottom:20%;width:22%;height:12%;border-radius:1px;background:#2A2B2E}.carc{position:absolute;left:calc(var(--dl) - 4px);top:50%;width:calc(var(--D) + 8px);height:calc(var(--D) + 8px);transform:translateY(-50%) rotate(-8deg);box-sizing:border-box;border-radius:50%;border:calc(var(--D) * .055) solid transparent;border-right-color:#232326}.chub{position:absolute;left:calc(var(--dl) + var(--D) * .22);top:calc(50% - var(--D) * .28);width:calc(var(--D) * .56);height:calc(var(--D) * .56);border-radius:50%;background:radial-gradient(circle,#7F8286 0 5%,rgba(0,0,0,0) 5.5%),repeating-conic-gradient(from 22deg,rgba(255,255,255,.95) 0 1.4deg,rgba(255,255,255,0) 1.4deg 60deg),repeating-radial-gradient(circle,rgba(255,255,255,.07) 0 1px,rgba(0,0,0,.05) 1px 2px),conic-gradient(from 200deg,#9A9DA1,#E4E5E7 60deg,#A3A6AA 140deg,#C9CBCE 220deg,#8D9094 300deg,#9A9DA1);box-shadow:0 0 0 1px rgba(0,0,0,.3),inset 0 0 0 2px rgba(255,255,255,.35),0 4px 10px rgba(0,0,0,.35)}
 .led{position:absolute;left:calc(var(--sw) * .5 - 2.5px);top:calc(50% + var(--D) * .38 + 4px);width:5px;height:5px;border-radius:50%;background:#FF3B2F;box-shadow:0 0 6px 1px rgba(255,59,47,.85)}
-@keyframes pl-read{0%,12%{transform:none}20%,32%{transform:translateY(var(--step))}40%,52%{transform:translateY(calc(var(--step) * 2))}60%,72%{transform:translateY(calc(var(--step) * 3))}80%,100%{transform:translateY(calc(var(--step) * 4))}}
+@keyframes pl-read{0%{transform:none}12%{transform:none;animation-timing-function:cubic-bezier(.65,0,.35,1)}20%{transform:translateY(var(--step))}32%{transform:translateY(var(--step));animation-timing-function:cubic-bezier(.65,0,.35,1)}40%{transform:translateY(calc(var(--step) * 2))}52%{transform:translateY(calc(var(--step) * 2));animation-timing-function:cubic-bezier(.65,0,.35,1)}60%{transform:translateY(calc(var(--step) * 3))}72%{transform:translateY(calc(var(--step) * 3));animation-timing-function:cubic-bezier(.65,0,.35,1)}80%,100%{transform:translateY(calc(var(--step) * 4))}}
 .pdisc{position:absolute;z-index:2;left:var(--dl);width:var(--D);height:var(--D);padding:0;border:none;border-radius:50%;overflow:hidden;cursor:pointer;background:#CFCFCB;opacity:.8;-webkit-mask:radial-gradient(circle,transparent 0 9%,#000 9.6%);mask:radial-gradient(circle,transparent 0 9%,#000 9.6%);animation:pl-disc linear both;animation-timeline:--seq}
 .pdisc.first{animation-name:pl-disc-first}.pdisc.last{animation-name:pl-disc-last}
 .pdisc[data-k="0"]{opacity:1}
@@ -86,8 +86,8 @@ button{font:inherit;color:inherit}
 @keyframes pl-disc-last{0%{opacity:.8;transform:none}16%{opacity:1}100%{opacity:1;transform:rotate(360deg)}}
 .plabel{position:absolute;z-index:5;left:var(--dl);width:var(--D);bottom:12px;text-align:center;font-size:var(--fs-xs);letter-spacing:.12em;text-transform:uppercase}
 .nowplay{position:relative;flex:1;min-width:0;height:calc(var(--B) + 44px)}
-.bigd{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;gap:20px;visibility:hidden;animation:sq-item linear both;animation-timeline:--seq}
-.bigd.first{animation-name:sq-item-first}.bigd.last{animation-name:sq-item-last}
+.bigd{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;gap:20px;visibility:hidden;animation:bd-swap linear both;animation-timeline:--seq}
+.bigd.first{animation-name:bd-swap-first}.bigd.last{animation-name:bd-swap-last}
 .bigd[data-k="0"]{visibility:visible}
 .bdisc{position:relative;width:var(--B);height:var(--B);padding:0;border:none;border-radius:50%;overflow:hidden;cursor:pointer;box-shadow:0 14px 40px rgba(0,0,0,.2);-webkit-mask:radial-gradient(circle,transparent 0 7%,#000 7.4%);mask:radial-gradient(circle,transparent 0 7%,#000 7.4%);animation:pl-spin linear both;animation-timeline:--seq}
 .bdisc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -312,16 +312,17 @@ article[aria-labelledby="case-title"] .sec2 p{font-size:var(--fs-md);line-height
 .sfoot{margin-top:clamp(72px, 8vw, 104px);padding-bottom:44px}.sfin{padding-top:40px}.foot{gap:24px 32px}.foot h3{margin-bottom:8px}.foot p,.foot a{margin-bottom:4px;overflow-wrap:anywhere}.fack{margin:40px 0 0;font-size:var(--fs-sm)}.fbar{margin-top:28px;gap:10px 24px}@media (min-width:768px) and (max-width:899px){.foot{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 24px}.sfoot{margin-top:72px;padding-bottom:40px}.sfin{padding-top:36px}.fack{margin-top:36px}.fbar{margin-top:24px}}@media (max-width:767px){.foot{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}.foot h3{margin-bottom:6px}.sfoot{margin-top:56px;padding-bottom:28px}.sfin{padding-top:28px}.fack{margin-top:28px;font-size:var(--fs-xs)}.fbar{margin-top:20px;gap:8px 16px;font-size:var(--fs-xs)}}
 @media (max-width:767px){html:has(.nav[data-open="true"]){overflow:hidden;overscroll-behavior:none}.nav[data-open="true"],.nscrim[data-open="true"]{touch-action:none;overscroll-behavior:contain}}
 @media (max-width:767px){.nav[data-open="true"]{background:transparent !important;-webkit-backdrop-filter:none;backdrop-filter:none}.nav[data-open="true"] .navin{border-bottom-color:transparent !important}.nav[data-open="true"] .links{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;border-top:none}.nscrim[data-open="true"]{-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3)}}
+@keyframes bd-swap{0%{opacity:0;visibility:hidden;transform:translateX(-40px) scale(.9);animation-timing-function:cubic-bezier(.2,.7,.2,1)}14%{opacity:1;visibility:visible;transform:none}86%{opacity:1;visibility:visible;transform:none;animation-timing-function:cubic-bezier(.6,0,.8,.3)}100%{opacity:0;visibility:hidden;transform:translateX(-40px) scale(.9)}}@keyframes bd-swap-first{0%{opacity:1;visibility:visible;transform:none}86%{opacity:1;visibility:visible;transform:none;animation-timing-function:cubic-bezier(.6,0,.8,.3)}100%{opacity:0;visibility:hidden;transform:translateX(-40px) scale(.9)}}@keyframes bd-swap-last{0%{opacity:0;visibility:hidden;transform:translateX(-40px) scale(.9);animation-timing-function:cubic-bezier(.2,.7,.2,1)}14%{opacity:1;visibility:visible;transform:none}100%{opacity:1;visibility:visible;transform:none}}@media (max-width:767px) and (prefers-reduced-motion:no-preference){@keyframes nv-in{from{opacity:0;transform:translateY(-8px)}}@keyframes nv-out{to{opacity:0;transform:translateY(-6px)}}@keyframes nv-fade{to{opacity:0}}.nav[data-open="true"] .links{animation:none}.nav[data-open="true"] .links>*{animation:nv-in .45s cubic-bezier(.2,.7,.2,1) both}.nav[data-open="true"] .links>:nth-child(1){animation-delay:.04s}.nav[data-open="true"] .links>:nth-child(2){animation-delay:.09s}.nav[data-open="true"] .links>:nth-child(4){animation-delay:.14s}.nav[data-open="true"] .links>:nth-child(6){animation-delay:.19s}.nav[data-open="true"][data-closing="true"] .links>*{animation:nv-out .22s cubic-bezier(.4,0,1,1) both;animation-delay:0s}.nscrim[data-closing="true"]{animation:nv-fade .24s ease both}.nav[data-closing="true"] .pm{transform:none}}@media (prefers-reduced-motion:no-preference){@keyframes mc-in{from{opacity:0;transform:translateY(18px)}}.msheet article>div>:nth-child(-n+5){animation:mc-in .8s cubic-bezier(.22,1,.36,1) both}.msheet article>div>:nth-child(1){animation-delay:.22s}.msheet article>div>:nth-child(2){animation-delay:.28s}.msheet article>div>:nth-child(3){animation-delay:.34s}.msheet article>div>:nth-child(4){animation-delay:.40s}.msheet article>div>:nth-child(5){animation-delay:.46s}@supports (animation-timeline: view()){@keyframes mc-show{from{opacity:0;transform:translateY(28px)}}.msheet article>div>:nth-child(n+6):is(figure,.two,.cards3,.ttwrap,.tq){animation:mc-show linear both;animation-timeline:view();animation-range:entry 0% entry 45%}}}
 </style>
 </helmet>
 <div id="top" style="--gx: clamp(20px, 5vw, 40px); min-height: 100vh; background: {{bg}}; color: {{fg}}; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: var(--fs-base); line-height: 1.5">
 
-<header class="nav" data-open="{{navOpen}}" style="background: {{navNow}}; --navbg: {{bg}}"><div class="navin" style="border-bottom: 1px solid {{rule}}">
+<header class="nav" data-open="{{navOpen}}" data-closing="{{navClosing}}" style="background: {{navNow}}; --navbg: {{bg}}"><div class="navin" style="border-bottom: 1px solid {{rule}}">
 <nav class="links" id="site-links" aria-label="Site" style="color: {{dim}}"><button type="button" onClick="{{goHome}}" style="color: {{workColor}}"><span class="n" style="color: {{label}}">01</span><span class="nr"><span class="nri">Work</span></span></button><button type="button" onClick="{{goAbout}}" style="color: {{aboutColor}}"><span class="n" style="color: {{label}}">02</span><span class="nr"><span class="nri">About</span></span></button><span class="sep" aria-hidden="true" style="background: {{rule}}"></span><a href="https://www.linkedin.com/in/zack-su-642077183/" target="_blank" rel="noopener"><span class="nr"><span class="nri">LinkedIn</span></span><span class="na" aria-hidden="true">↗</span></a><span class="sep" aria-hidden="true" style="background: {{rule}}"></span><a class="mcontact" href="mailto:ben070411@gmail.com"><span class="nr"><span class="nri">Contact</span></span></a></nav>
 <a class="contact" href="mailto:ben070411@gmail.com"><span class="nr"><span class="nri">Contact</span></span></a>
 <button type="button" class="mtoggle" onClick="{{toggleNav}}" aria-expanded="{{navOpen}}" aria-controls="site-links" aria-label="{{navLabel}}"><span class="pm" aria-hidden="true"></span></button>
 </div></header>
-<button type="button" class="nscrim" data-open="{{navOpen}}" onClick="{{toggleNav}}" tabindex="-1" aria-label="Close menu" style="background: {{scrimBg}}"></button>
+<button type="button" class="nscrim" data-open="{{navOpen}}" data-closing="{{navClosing}}" onClick="{{toggleNav}}" tabindex="-1" aria-label="Close menu" style="background: {{scrimBg}}"></button>
 <main class="work" style="padding: 0 calc(var(--gx) - 12px) 40px">
 <sc-if value="{{isWork}}" hint-placeholder-val="{{ true }}">
 <section aria-label="Introduction" style="max-width: 1320px; margin: 0 auto; padding: clamp(56px, 9vw, 112px) 12px 24px; box-sizing: border-box">
@@ -587,7 +588,28 @@ class Component extends DCLogic {
     const names = ['Catholic Foundation', 'Production Line Research', 'GoAhead', 'Future Oasis', 'Brand Marketing'];
     const seq = [2, 0, 3, 4, 1];
     const toTop = () => { try { window.scrollTo(0, 0); } catch (x) {} };
-    const jobs = (this.props.audience ?? 'Study') === 'Jobs';
+    const swapView = (apply) => {
+      const jump = () => { try { window.scrollTo({ top: 0, behavior: 'instant' }); } catch (x) { window.scrollTo(0, 0); } };
+      let rm = false;
+      try { rm = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (x) {}
+      if (rm) { jump(); apply(); return; }
+      try {
+        let veil = document.getElementById('pv-veil');
+        if (!veil) { veil = document.createElement('div'); veil.id = 'pv-veil'; veil.setAttribute('aria-hidden', 'true'); veil.style.cssText = 'position:fixed;inset:0;z-index:100;opacity:0;pointer-events:none'; document.body.appendChild(veil); }
+        const top = document.getElementById('top');
+        veil.style.background = top ? getComputedStyle(top).backgroundColor : '#FFFFFF';
+        clearTimeout(this._pvT); clearTimeout(this._pvT2);
+        veil.style.transition = 'opacity .26s cubic-bezier(.4,0,1,1)'; veil.style.pointerEvents = 'auto'; veil.style.opacity = '1';
+        this._pvT = setTimeout(() => {
+          jump(); apply();
+          requestAnimationFrame(() => requestAnimationFrame(() => {
+            veil.style.transition = 'opacity .55s cubic-bezier(0,0,.2,1)'; veil.style.opacity = '0';
+            this._pvT2 = setTimeout(() => { veil.style.pointerEvents = 'none'; }, 580);
+          }));
+        }, 270);
+      } catch (x) { jump(); apply(); }
+    };
+        const jobs = (this.props.audience ?? 'Study') === 'Jobs';
     const lag = this.state.back ? 0 : 150;
     const heroLines = ['Information Management graduate, with a background in social media and brand marketing.', 'Interested in the connections between people, information, technology, and design.'];
     const heroText = heroLines.join(' ');
@@ -783,13 +805,22 @@ class Component extends DCLogic {
       aboutColor: view === 'about' ? fg : dim,
       workColor: view === 'about' ? dim : fg,
       aboutPressed: view === 'about' ? 'true' : 'false',
-      goHome: () => { toTop(); this.setState({ view: 'work', exp: -1, menu: false, back: true }); },
+      goHome: () => { if (view === 'work') { toTop(); this.setState({ exp: -1, menu: false, navClosing: false, back: true }); return; } swapView(() => this.setState({ view: 'work', exp: -1, menu: false, navClosing: false, back: true })); },
       navOpen: this.state.menu ? 'true' : 'false',
       navLabel: this.state.menu ? 'Close menu' : 'Open menu',
       navNow: this.state.menu ? (light ? 'rgba(255, 255, 255, 0.62)' : 'rgba(30, 30, 30, 0.62)') : (light ? 'rgba(255, 255, 255, 0.92)' : 'rgba(30, 30, 30, 0.92)'),
       scrimBg: light ? 'rgba(255, 255, 255, 0.55)' : 'rgba(30, 30, 30, 0.55)',
-      toggleNav: () => this.setState({ menu: !this.state.menu }),
-      goAbout: () => { toTop(); this.setState({ view: 'about', menu: false }); },
+      toggleNav: () => {
+        if (!this.state.menu) { clearTimeout(this._navT); this.setState({ menu: true, navClosing: false }); return; }
+        if (this.state.navClosing) return;
+        let rm = false;
+        try { rm = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (x) {}
+        if (rm) { this.setState({ menu: false }); return; }
+        this.setState({ navClosing: true });
+        clearTimeout(this._navT); this._navT = setTimeout(() => this.setState({ menu: false, navClosing: false }), 240);
+      },
+      navClosing: this.state.navClosing ? 'true' : 'false',
+      goAbout: () => { if (view === 'about') { toTop(); this.setState({ menu: false, navClosing: false }); return; } swapView(() => this.setState({ view: 'about', menu: false, navClosing: false })); },
       status: jobs ? 'Open to brand marketing and UX roles' : 'Applying for master\u2019s programmes',
       heroSoft: heroText,
       heroWords: ['Hello,', 'I\u2019m', 'Zack.'].map((t, i) => ({ t, c: fg, d: (lag + i * 70) + 'ms', dp: 'inline-block' }))
